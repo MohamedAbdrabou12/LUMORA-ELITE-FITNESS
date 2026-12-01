@@ -55,6 +55,14 @@ Checks:
 .venv\Scripts\python -m pytest                      # DB tests use TEST_DATABASE_URL from backend/.env
 ```
 
+## Pre-commit hooks (one time)
+
+```powershell
+backend\.venv\Scripts\pre-commit install
+```
+
+On every commit this runs: private-key detection, large-file guard (>500 KB), merge-conflict markers, YAML/JSON validity, EOF/line-ending checks, Ruff lint + format (backend) and the forbidden-files check. Run on everything with `backend\.venv\Scripts\pre-commit run --all-files`. CI remains authoritative (gitleaks full-history scan runs there).
+
 ## 3. Frontend
 
 ```powershell

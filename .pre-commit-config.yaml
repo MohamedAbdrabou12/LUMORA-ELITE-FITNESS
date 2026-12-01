@@ -1,0 +1,36 @@
+# Local guard rails, run on `git commit`. Install once:
+#   backend\.venv\Scripts\pre-commit install
+# CI remains the source of truth (gitleaks full-history scan runs there).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+        exclude: ^frontend/tsconfig\.json$
+      - id: end-of-file-fixer
+        exclude: \.(ps1|bat)$
+      - id: mixed-line-ending
+        args: ["--fix=no"]
+        exclude: \.(ps1|bat)$
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  - repo: local
+    hooks:
+      - id: forbidden-files
+        name: Block secrets, private media and archives
+        entry: bash scripts/check-forbidden-files.sh
+        language: system
+        pass_filenames: false
+        always_run: true
