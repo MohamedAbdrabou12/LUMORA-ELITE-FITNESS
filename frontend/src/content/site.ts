@@ -19,11 +19,11 @@ export const site = {
 } as const;
 
 export const primaryNav = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/programs", label: "Programs" },
-  { to: "/transformations", label: "Transformations" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", key: "home" },
+  { to: "/about", key: "about" },
+  { to: "/programs", key: "programs" },
+  { to: "/transformations", key: "transformations" },
+  { to: "/contact", key: "contact" },
 ] as const;
 
 export function whatsappLink(message?: string): string {

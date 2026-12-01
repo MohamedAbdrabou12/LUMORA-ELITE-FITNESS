@@ -3,13 +3,14 @@ import { Link } from "react-router";
 import { Wordmark } from "~/components/brand/Wordmark";
 import { Container } from "~/components/ui/Layout";
 import { primaryNav, site } from "~/content/site";
-
-const legal = [
-  { to: "/privacy", label: "Privacy Policy" },
-  { to: "/terms", label: "Terms & Conditions" },
-] as const;
+import { useT } from "~/i18n";
 
 export function SiteFooter() {
+  const { t } = useT();
+  const legal = [
+    { to: "/privacy", label: t.footer.privacy },
+    { to: "/terms", label: t.footer.terms },
+  ];
   const socials = Object.entries(site.social).filter(([, url]) => Boolean(url)) as [
     string,
     string,
@@ -19,32 +20,29 @@ export function SiteFooter() {
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-4">
           <Wordmark />
-          <p className="max-w-xs text-sm text-fg-muted">
-            One-on-one personal training at your home, residential gym or an outdoor location across
-            the UAE.
-          </p>
+          <p className="max-w-xs text-sm text-fg-muted">{t.footer.blurb}</p>
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="mb-3 text-sm font-semibold text-fg">Explore</h2>
+          <h2 className="mb-3 text-sm font-semibold text-fg">{t.footer.explore}</h2>
           <ul className="flex flex-col gap-2 text-sm">
             {primaryNav.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="text-fg-muted hover:text-fg">
-                  {item.label}
+                  {t.nav[item.key]}
                 </Link>
               </li>
             ))}
             <li>
               <Link to="/booking" className="text-fg-muted hover:text-fg">
-                Book a session
+                {t.footer.book}
               </Link>
             </li>
           </ul>
         </nav>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-fg">Contact</h2>
+          <h2 className="mb-3 text-sm font-semibold text-fg">{t.footer.contact}</h2>
           <ul className="flex flex-col gap-2 text-sm">
             <li>
               <a
@@ -53,12 +51,12 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 className="text-fg-muted hover:text-fg"
               >
-                WhatsApp: {site.phoneDisplay}
+                WhatsApp: <span dir="ltr">{site.phoneDisplay}</span>
               </a>
             </li>
             <li>
               <a href={site.phoneHref} className="text-fg-muted hover:text-fg">
-                Call: {site.phoneDisplay}
+                {t.common.call}: <span dir="ltr">{site.phoneDisplay}</span>
               </a>
             </li>
             {site.email ? (
@@ -84,7 +82,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-fg">Legal</h2>
+          <h2 className="mb-3 text-sm font-semibold text-fg">{t.footer.legal}</h2>
           <ul className="flex flex-col gap-2 text-sm">
             {legal.map((item) => (
               <li key={item.to}>
