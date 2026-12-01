@@ -141,10 +141,10 @@ Limits: 20 messages per conversation, 60 per hour per IP.
 ### Admin / staff
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/admin/overview` | 🛡️ (🏋️ scoped) | KPI counts |
-| GET | `/admin/analytics/packages` | 🛡️ | Leads and conversions by package |
-| GET | `/admin/analytics/sources` | 🛡️ | By source and campaign |
-| GET | `/admin/analytics/emirates` | 🛡️ | By emirate |
+| GET | `/admin/overview` | 🛡️ 🏋️(assigned) | KPI counts: leads per status, totals, new in last 7/30 days |
+| GET | `/admin/analytics/packages` | 🛡️ 🏋️(assigned) | Bookings and conversions by package |
+| GET | `/admin/analytics/sources` | 🛡️ 🏋️(assigned) | Leads and conversions by first source and UTM campaign |
+| GET | `/admin/analytics/emirates` | 🛡️ 🏋️(assigned) | Leads and conversions by emirate (`unknown` when not given) |
 | GET | `/admin/leads` | 🛡️ 🏋️(assigned) | Search, filter, paginate |
 | GET | `/admin/leads/{id}` | 🛡️ 🏋️(assigned) | Detail with bookings, consents, notes, timeline |
 | PATCH | `/admin/leads/{id}` | 🛡️ 🏋️(assigned) | Status, lost reason, converted package |
@@ -157,6 +157,8 @@ Limits: 20 messages per conversation, 60 per hour per IP.
 | GET/POST/PATCH | `/admin/users` | 🛡️ | Staff management, role grants |
 | GET/POST/PATCH | `/admin/trainers` | 🛡️ | Trainer profiles |
 | GET/POST/PATCH | `/admin/testimonials` | 🛡️ | Story management (consent fields required) |
+
+Analytics endpoints accept optional `created_from` (inclusive) and `created_to` (exclusive) ISO-8601 datetimes, filtering leads by `leads.created_at` and booking counts by `bookings.created_at`. Naive datetimes are treated as UTC. "Converted" means the lead's status is `CONVERTED`.
 
 Lead status transitions (validated server-side):
 

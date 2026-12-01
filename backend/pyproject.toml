@@ -19,6 +19,7 @@ known-third-party = ["alembic"]
 [tool.ruff.lint.per-file-ignores]
 "app/tests/**" = ["S101", "S105", "S106", "S311"]
 "alembic/**" = ["S608"]
+"app/cli/**" = ["T201"]  # command-line tools print by design
 
 [tool.mypy]
 python_version = "3.12"

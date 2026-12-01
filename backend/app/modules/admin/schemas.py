@@ -1,8 +1,8 @@
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.modules.leads.domain import EMIRATES, LeadStatus
 
@@ -141,3 +141,52 @@ class Page[T](BaseModel):
     page: int
     page_size: int
     total: int
+
+
+class AnalyticsFilters(Strict):
+    """Optional lead/booking creation window: `created_from` inclusive, `created_to` exclusive."""
+
+    created_from: datetime | None = None
+    created_to: datetime | None = None
+
+    @field_validator("created_from", "created_to")
+    @classmethod
+    def _assume_utc(cls, value: datetime | None) -> datetime | None:
+        # Naive datetimes are read as UTC, so the two bounds are always comparable.
+        return value.replace(tzinfo=UTC) if value and value.tzinfo is None else value
+
+    @model_validator(mode="after")
+    def _ordered(self) -> "AnalyticsFilters":
+        if self.created_from and self.created_to and self.created_from > self.created_to:
+            raise ValueError("created_from must not be after created_to.")
+        return self
+
+
+class RecentCounts(BaseModel):
+    last_7_days: int
+    last_30_days: int
+
+
+class Overview(BaseModel):
+    total_leads: int
+    total_bookings: int
+    leads_by_status: dict[LeadStatus, int]
+    new_leads: RecentCounts
+    new_bookings: RecentCounts
+
+
+class PackageStats(BaseModel):
+    package: str
+    bookings: int
+    converted_leads: int
+
+
+class SegmentStats(BaseModel):
+    key: str | None
+    leads: int
+    converted: int
+
+
+class SourceAnalytics(BaseModel):
+    by_source: list[SegmentStats]
+    by_campaign: list[SegmentStats]
