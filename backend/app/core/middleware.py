@@ -55,3 +55,37 @@ class RequestContextMiddleware:
             await send(message)
 
         await self.app(scope, receive, send_wrapper)
+
+
+_UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+_CSRF_BODY = (
+    b'{"error":{"code":"CSRF_FAILED","message":"Request origin not allowed.","details":[]},'
+    b'"meta":{"request_id":null}}'
+)
+
+
+class OriginCheckMiddleware:
+    """Reject cross-site state-changing API requests (login CSRF defence, SECURITY_PLAN §2).
+
+    Browsers always send `Origin` on cross-site POSTs; requests without it (server-to-server,
+    tests) are allowed. Authenticated mutations additionally require the CSRF header.
+    """
+
+    def __init__(self, app: ASGIApp, *, allowed_origins: list[str]) -> None:
+        self.app = app
+        self.allowed = frozenset(o.rstrip("/") for o in allowed_origins)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http" and scope.get("method") in _UNSAFE_METHODS:
+            origin = dict(scope.get("headers") or []).get(b"origin", b"").decode("latin-1")
+            if origin and origin.rstrip("/") not in self.allowed:
+                await send(
+                    {
+                        "type": "http.response.start",
+                        "status": 403,
+                        "headers": [(b"content-type", b"application/json")],
+                    }
+                )
+                await send({"type": "http.response.body", "body": _CSRF_BODY})
+                return
+        await self.app(scope, receive, send)

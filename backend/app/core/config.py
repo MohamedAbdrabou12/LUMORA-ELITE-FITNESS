@@ -45,6 +45,20 @@ class Settings(BaseSettings):
     # Bump whenever the consent wording on the booking form changes.
     consent_text_version: str = "2026-12-v1"
 
+    # Passwordless email OTP (FR-AUTH-02).
+    otp_ttl_seconds: int = 600
+    otp_max_attempts: int = 5
+    otp_resend_cooldown_seconds: int = 60
+    otp_limit_per_email_15min: int = 3
+    otp_limit_per_ip_hour: int = 10
+
+    # Server-side sessions (ADR-005).
+    session_cookie_name: str = "lumora_session"
+    csrf_cookie_name: str = "lumora_csrf"
+    session_ttl_customer_hours: int = 168
+    session_ttl_staff_hours: int = 12
+    cookie_secure: bool = True  # browsers accept Secure cookies on http://localhost
+
     # Comma-separated list of allowed browser origins.
     cors_allowed_origins: str = "http://localhost:5173"
     api_docs_enabled: bool = True
