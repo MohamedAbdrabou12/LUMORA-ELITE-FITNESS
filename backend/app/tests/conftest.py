@@ -1,5 +1,6 @@
 import os
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import pytest
@@ -32,11 +33,18 @@ HAS_TEST_DB = bool(os.environ.get("TEST_DATABASE_URL"))
 requires_db = pytest.mark.skipif(not HAS_TEST_DB, reason="TEST_DATABASE_URL not set")
 
 
-@pytest.fixture
-async def client() -> AsyncIterator[AsyncClient]:
+@asynccontextmanager
+async def make_client(ip: str = "127.0.0.1") -> AsyncIterator[AsyncClient]:
+    """App client whose requests appear to come from `ip` (for per-IP rate-limit tests)."""
     get_settings.cache_clear()
     app = create_app()
     async with app.router.lifespan_context(app):
-        transport = ASGITransport(app=app)
+        transport = ASGITransport(app=app, client=(ip, 50000))
         async with AsyncClient(transport=transport, base_url="http://test") as ac:
             yield ac
+
+
+@pytest.fixture
+async def client() -> AsyncIterator[AsyncClient]:
+    async with make_client() as ac:
+        yield ac

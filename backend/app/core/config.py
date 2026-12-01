@@ -27,6 +27,14 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
     db_max_overflow: int = 5
 
+    # Lead capture / anti-spam (DB-backed limits, ADR-007).
+    booking_limit_per_ip_hour: int = 5
+    booking_limit_per_email_hour: int = 3
+    booking_min_fill_seconds: int = 3
+    booking_duplicate_window_minutes: int = 10
+    # Bump whenever the consent wording on the booking form changes.
+    consent_text_version: str = "2026-12-v1"
+
     # Transactional email (OTP codes, request confirmations). Never marketing.
     email_backend: Literal["console", "smtp", "memory"] = "console"
     email_from: str = "Lumora <no-reply@example.com>"

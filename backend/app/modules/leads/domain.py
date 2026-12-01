@@ -39,10 +39,9 @@ _OPEN = frozenset(
         LeadStatus.BOOKING_REQUESTED,
     }
 )
-# Statuses that move to BOOKING_REQUESTED automatically when the lead submits a booking.
-AUTO_BOOKING_REQUESTED_FROM = frozenset(
-    {LeadStatus.NEW, LeadStatus.CONTACTED, LeadStatus.INTERESTED}
-)
+# A lead already in conversation who submits a booking moves to BOOKING_REQUESTED.
+# NEW leads stay NEW: nobody has contacted them yet (ADR-016).
+AUTO_BOOKING_REQUESTED_FROM = frozenset({LeadStatus.CONTACTED, LeadStatus.INTERESTED})
 
 
 class InvalidTransitionError(ValueError):
