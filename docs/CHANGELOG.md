@@ -4,6 +4,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+> From 2026-12-01, new entries are added as fragments in [`docs/changes/`](changes/README.md) and folded in here at release time.
+
 ### Added
 - Transactional email (#9): provider-agnostic backend (console for dev, SMTP with STARTTLS, in-memory for tests), HTML-escaped OTP and request-received templates; staging/production refuse to start with the console backend or SMTP without TLS.
 - Packages API (#8): `GET /api/v1/packages` and `/packages/{code}` from the seeded catalogue; prices as minor units + formatted AED; only public features (unverified claims hidden); cacheable for 5 minutes.

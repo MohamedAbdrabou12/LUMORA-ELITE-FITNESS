@@ -47,7 +47,7 @@ Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`, `perf`, `style`
 - [ ] Branch is up to date with `main`
 - [ ] Lint, type checks, tests and build pass locally
 - [ ] Every changed file has been self-reviewed against [CODE_REVIEW_GUIDELINES.md](CODE_REVIEW_GUIDELINES.md)
-- [ ] Documentation and `docs/CHANGELOG.md` are updated
+- [ ] Documentation updated and a changelog fragment added in `docs/changes/` (see its README)
 - [ ] No secrets, `.env` files, customer data or private media are staged
 - [ ] The PR template is filled in with **actual** test output
 

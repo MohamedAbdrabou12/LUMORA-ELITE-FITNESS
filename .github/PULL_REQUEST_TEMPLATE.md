@@ -44,7 +44,7 @@ Closes #
 - [ ] Branch is up to date with `main`
 - [ ] Self-reviewed every changed file against `CODE_REVIEW_GUIDELINES.md`
 - [ ] Lint, type checks, tests and build pass
-- [ ] Documentation and `docs/CHANGELOG.md` updated
+- [ ] Documentation updated and changelog fragment added (`docs/changes/<issue>-<slug>.md`)
 - [ ] No secrets, `.env` files, customer data or unauthorized media
 - [ ] No invented business information (prices, claims, qualifications, results, links)
 - [ ] Ready for owner approval
