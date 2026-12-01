@@ -27,6 +27,16 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
     db_max_overflow: int = 5
 
+    # Transactional email (OTP codes, request confirmations). Never marketing.
+    email_backend: Literal["console", "smtp", "memory"] = "console"
+    email_from: str = "Lumora <no-reply@example.com>"
+    smtp_host: str = "localhost"
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: SecretStr = SecretStr("")
+    smtp_use_tls: bool = True
+    smtp_timeout_seconds: int = 15
+
     # Comma-separated list of allowed browser origins.
     cors_allowed_origins: str = "http://localhost:5173"
     api_docs_enabled: bool = True
@@ -50,6 +60,11 @@ class Settings(BaseSettings):
                 raise ValueError("secret_key must be at least 32 characters")
             if "*" in self.cors_origins:
                 raise ValueError("Wildcard CORS origin is not allowed")
+            if self.email_backend != "smtp":
+                # The console backend writes message bodies (incl. OTP codes) to logs.
+                raise ValueError(f"email_backend must be 'smtp' in {self.app_env}")
+            if self.smtp_use_tls is False:
+                raise ValueError("SMTP without TLS is not allowed outside development")
         return self
 
 
