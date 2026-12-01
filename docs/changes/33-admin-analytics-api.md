@@ -1,0 +1,2 @@
+### Added
+- Admin analytics API (#33, backend): `GET /api/v1/admin/overview` (leads per status, zero-filled; total leads and booking requests; new leads/bookings in the last 7 and 30 days), `/admin/analytics/packages` (bookings and conversions per package), `/admin/analytics/sources` (leads and conversions per first source and UTM campaign) and `/admin/analytics/emirates` (per emirate, missing emirate as `unknown`). All take optional `created_from`/`created_to`; aggregated in SQL; read-only. Admins see all leads, trainers the same figures over their assigned leads only.
