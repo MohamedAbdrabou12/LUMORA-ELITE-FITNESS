@@ -1,4 +1,4 @@
-"""/api/v1/admin: staff-only lead management (admin = all leads, trainer = assigned only)."""
+"""/api/v1/admin: staff-only lead management and analytics (admin = all, trainer = assigned)."""
 
 import uuid
 from datetime import UTC, datetime
@@ -12,6 +12,7 @@ from app.core.security import keyed_hash
 from app.db.session import get_session
 from app.modules.admin.repository import AdminRepository, StaffScope
 from app.modules.admin.schemas import (
+    AnalyticsFilters,
     AssignmentUpdate,
     LeadDetail,
     LeadFilters,
@@ -19,7 +20,11 @@ from app.modules.admin.schemas import (
     LeadSummary,
     NoteCreate,
     NoteView,
+    Overview,
+    PackageStats,
     Page,
+    SegmentStats,
+    SourceAnalytics,
     TrainerRef,
 )
 from app.modules.admin.service import AdminService
@@ -122,3 +127,31 @@ async def add_note(
 @router.get("/trainers")
 async def trainers(request: Request, service: Read) -> Envelope[list[TrainerRef]]:
     return Envelope(data=await service.trainers(), meta=_meta(request))
+
+
+@router.get("/overview")
+async def overview(
+    request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
+) -> Envelope[Overview]:
+    return Envelope(data=await service.overview(filters), meta=_meta(request))
+
+
+@router.get("/analytics/packages")
+async def package_analytics(
+    request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
+) -> Envelope[list[PackageStats]]:
+    return Envelope(data=await service.package_analytics(filters), meta=_meta(request))
+
+
+@router.get("/analytics/sources")
+async def source_analytics(
+    request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
+) -> Envelope[SourceAnalytics]:
+    return Envelope(data=await service.source_analytics(filters), meta=_meta(request))
+
+
+@router.get("/analytics/emirates")
+async def emirate_analytics(
+    request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
+) -> Envelope[list[SegmentStats]]:
+    return Envelope(data=await service.emirate_analytics(filters), meta=_meta(request))
