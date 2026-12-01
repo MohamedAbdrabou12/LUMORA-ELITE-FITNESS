@@ -5,6 +5,37 @@
 
 export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
 
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+export const CSRF_COOKIE = "lumora_csrf";
+
+export function readCookie(
+  name: string,
+  source: string = globalThis.document?.cookie ?? "",
+): string | null {
+  for (const part of source.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return null;
+}
+
+/** JSON helpers so callers never forget the body encoding. */
+export function postJson<T>(
+  path: string,
+  body: unknown,
+  init: RequestInit = {},
+): Promise<ApiEnvelope<T>> {
+  return apiRequest<T>(path, { ...init, method: "POST", body: JSON.stringify(body) });
+}
+
+export function sendJson<T>(
+  method: "PUT" | "PATCH",
+  path: string,
+  body: unknown,
+): Promise<ApiEnvelope<T>> {
+  return apiRequest<T>(path, { method, body: JSON.stringify(body) });
+}
+
 export interface ApiErrorDetail {
   field: string;
   message: string;
@@ -56,12 +87,25 @@ export async function apiRequest<T>(
   init: RequestInit = {},
   fetchImpl: typeof fetch = fetch,
 ): Promise<ApiEnvelope<T>> {
+  const method = (init.method ?? "GET").toUpperCase();
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}),
+    ...(init.headers as Record<string, string> | undefined),
+  };
+  if (!SAFE_METHODS.has(method)) {
+    // Double-submit CSRF (ADR-005): echo the readable csrf cookie back as a header.
+    const csrf = readCookie(CSRF_COOKIE);
+    if (csrf) headers["X-CSRF-Token"] = csrf;
+  }
+
   let response: Response;
   try {
     response = await fetchImpl(`${API_BASE_URL}${path}`, {
       credentials: "include",
       ...init,
-      headers: { Accept: "application/json", ...init.headers },
+      method,
+      headers,
     });
   } catch {
     throw new ApiError(0, "NETWORK_ERROR", "We couldn't reach the server. Check your connection.");
