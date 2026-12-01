@@ -25,6 +25,7 @@ def test_production_accepts_real_values() -> None:
         secret_key=SecretStr("k" * 48),
         database_url=SecretStr("postgresql+asyncpg://u:realpw@db/x"),
         cors_allowed_origins="https://lumora.example",
+        email_backend="smtp",
     )
     assert settings.cors_origins == ["https://lumora.example"]
 
