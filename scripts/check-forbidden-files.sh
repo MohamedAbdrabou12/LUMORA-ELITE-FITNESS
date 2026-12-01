@@ -16,6 +16,7 @@ patterns=(
   '^assets/(private|originals|customers)/'
   '^frontend/public/media/transformations/'   # client photos: private storage only (ADR-002)
   '^media/exports/'
+  '^frontend/public/media/video/'            # video built from client photos (ADR-002)
   '(^|/)credentials[^/]*\.json$'
   '(^|/)service-account[^/]*\.json$'
 )

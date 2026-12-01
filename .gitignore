@@ -124,3 +124,4 @@ media/exports/
 # Client photos (ADR-002): never in this public repository. Served locally from disk in
 # development; deployed to private object storage/CDN (docs/MEDIA_INVENTORY.md).
 frontend/public/media/transformations/
+frontend/public/media/video/

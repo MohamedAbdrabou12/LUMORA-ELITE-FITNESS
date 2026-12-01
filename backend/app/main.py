@@ -13,6 +13,44 @@ from app.core.logging import configure_logging
 from app.core.middleware import OriginCheckMiddleware, RequestContextMiddleware
 from app.db.session import dispose_engine
 
+API_DESCRIPTION = """
+Backend API for Lumora Elite Fitness: packages, booking requests, customer accounts and the
+staff lead pipeline.
+
+**Versioning.** Every route lives under `/api/v1`. Changes within v1 are backwards-compatible;
+a breaking change gets a new version prefix.
+
+**Authentication.** Sign in with an emailed one-time code (`/auth/otp/request`, then
+`/auth/otp/verify`). Verifying sets an HttpOnly session cookie and a readable CSRF cookie.
+Requests that change data while signed in (POST, PUT, PATCH, DELETE) must echo the CSRF
+cookie's value in the `X-CSRF-Token` header; cross-site requests with a foreign `Origin` are
+rejected. Staff routes under `/admin` need the `admin` or `trainer` role; trainers only see
+leads assigned to them.
+
+**Responses.** Success: `{"data": ..., "meta": {"request_id": ...}}`. Errors:
+`{"error": {"code", "message", "details": [{"field", "message"}]}, "meta": {...}}` with a
+stable `code` such as `VALIDATION_ERROR`, `UNAUTHENTICATED`, `FORBIDDEN`, `CSRF_FAILED`,
+`NOT_FOUND`, `CONFLICT` or `RATE_LIMITED` (with `Retry-After`). Every response carries an
+`X-Request-ID` header.
+"""
+
+OPENAPI_TAGS = [
+    {"name": "health", "description": "Liveness and readiness probes for the platform."},
+    {"name": "packages", "description": "Public catalogue of training packages and prices."},
+    {
+        "name": "bookings",
+        "description": "Public booking requests (lead capture). A request is not a confirmed "
+        "booking until staff contact the client.",
+    },
+    {"name": "auth", "description": "Email one-time-code sign-in, current session, sign-out."},
+    {"name": "me", "description": "The signed-in customer's own profile, bookings and consent."},
+    {
+        "name": "admin",
+        "description": "Staff lead management and dashboard analytics. Admins see all "
+        "leads; trainers only their assigned leads, in lists and aggregates alike.",
+    },
+]
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -28,6 +66,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version="0.1.0",
+        description=API_DESCRIPTION,
+        openapi_tags=OPENAPI_TAGS,
         lifespan=lifespan,
         docs_url=f"{API_V1_PREFIX}/docs" if docs else None,
         redoc_url=None,

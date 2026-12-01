@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Request, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
-from app.core.responses import Envelope, Meta
+from app.core.responses import Envelope, Meta, error_responses
 from app.core.security import keyed_hash
 from app.db.session import get_session
 from app.modules.auth.dependencies import AuthContext, require_auth, require_csrf
@@ -48,7 +48,14 @@ def _user_out(user: User) -> UserOut:
     )
 
 
-@router.post("/otp/request", status_code=status.HTTP_202_ACCEPTED)
+@router.post(
+    "/otp/request",
+    status_code=status.HTTP_202_ACCEPTED,
+    summary="Request a sign-in code",
+    description="Email a 6-digit one-time code. The response is identical whether or not the "
+    "address has an account. Rate limited per email and per IP.",
+    responses=error_responses(403, 422, 429, 503),
+)
 async def request_code(
     payload: OtpRequest, request: Request, service: Service
 ) -> Envelope[OtpRequested]:
@@ -56,7 +63,15 @@ async def request_code(
     return Envelope(data=OtpRequested(), meta=_meta(request))
 
 
-@router.post("/otp/verify")
+@router.post(
+    "/otp/verify",
+    summary="Verify a code and sign in",
+    description="Exchange a valid code for a session. Sets the HttpOnly session cookie and a "
+    "CSRF cookie whose value must be echoed in `X-CSRF-Token` on later mutations. A new "
+    "account (purpose `signup`) also needs `full_name` and `phone`. Wrong, expired or used "
+    "codes return 400 `INVALID_CODE`.",
+    responses=error_responses(400, 403, 422),
+)
 async def verify_code(
     payload: OtpVerify,
     request: Request,
@@ -84,14 +99,26 @@ async def verify_code(
     return Envelope(data=_user_out(issued.user), meta=_meta(request))
 
 
-@router.get("/session")
+@router.get(
+    "/session",
+    summary="Get the current user",
+    description="The signed-in user and their roles.",
+    responses=error_responses(401),
+)
 async def current_session(
     request: Request, auth: Annotated[AuthContext, Depends(require_auth)]
 ) -> Envelope[UserOut]:
     return Envelope(data=_user_out(auth.user), meta=_meta(request))
 
 
-@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+@router.post(
+    "/logout",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Sign out",
+    description="Revoke the current session and clear both cookies. Requires the "
+    "`X-CSRF-Token` header.",
+    responses=error_responses(401, 403),
+)
 async def logout(
     request: Request,
     response: Response,
