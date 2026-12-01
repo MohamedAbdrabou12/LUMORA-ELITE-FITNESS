@@ -8,12 +8,12 @@ A feature is ✅ only once it is merged after owner approval, with tests and doc
 |---|---|---|---|---|---|
 | 0 | Repository bootstrap | `main` (initial commit) | — | — | ✅ |
 | 0 | Discovery documentation & backlog | `docs/phase-0-discovery` | — | — | 🟡 |
-| 1 | Monorepo tooling | `chore/monorepo-tooling` | | | ⚪ |
-| 1 | Frontend scaffold | `feature/frontend-scaffold` | | | ⚪ |
-| 1 | Backend scaffold | `feature/backend-scaffold` | | | ⚪ |
-| 1 | Database foundation | `feature/database-foundation` | | | ⚪ |
-| 1 | Docker Compose | `chore/docker-compose` | | | ⛔ OQ-30 |
-| 1 | CI pipelines | `chore/ci-pipelines` | | | ⚪ |
+| 1 | Monorepo tooling (Prettier, ESLint, Ruff, mypy configs) | `feature/project-foundation` | | | 🔵 |
+| 1 | Frontend scaffold | `feature/project-foundation` | | | 🔵 |
+| 1 | Backend scaffold | `feature/project-foundation` | | | 🔵 |
+| 1 | Database foundation (models, migrations, seeds) | `feature/database-setup` | | | ⚪ |
+| 1 | Docker Compose | `chore/docker-compose` | | | ⏸ deferred (ADR-012) |
+| 1 | CI pipelines (frontend, backend + Postgres) | `feature/project-foundation` | | | 🔵 |
 | 2 | Packages API | `feature/packages-api` | | | ⚪ |
 | 2 | Email notifications | `feature/email-notifications` | | | ⚪ |
 | 2 | Email OTP auth | `feature/email-otp-auth` | | | ⚪ |

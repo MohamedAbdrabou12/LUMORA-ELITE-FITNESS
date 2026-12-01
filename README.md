@@ -5,7 +5,7 @@
 
 This is the source code and documentation for the Lumora platform. It covers marketing, customer acquisition, booking requests and lead management for a mobile personal-training business: training at home, in residential gyms and at outdoor locations.
 
-> **Status:** Phase 0 (repository and discovery). No application code yet.
+> **Status:** Phase 1 (foundation) in progress.
 > See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) and
 > [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 
@@ -47,11 +47,16 @@ This is the source code and documentation for the Lumora platform. It covers mar
 
 ## Getting started
 
-Application code arrives in Phase 1. Until then:
+See [docs/DEVELOPMENT_SETUP.md](docs/DEVELOPMENT_SETUP.md) for the full guide. In short:
 
-1. Read [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md).
-2. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
-3. Copy `.env.example` to `.env` for local work. Never commit `.env`.
+```powershell
+pwsh -File scripts/setup-local-db.ps1                 # one time: local PostgreSQL roles + backend/.env
+cd backend; py -3.12 -m venv .venv; .venv\Scripts\python -m pip install -r requirements\dev.txt
+.venv\Scripts\python -m uvicorn app.main:app --reload # http://localhost:8000/api/v1/docs
+cd ..rontend; npx npm@11 ci; npm run dev             # http://localhost:5173
+```
+
+Never commit `.env` files.
 
 ## Documentation
 

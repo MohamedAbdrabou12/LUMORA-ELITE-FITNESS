@@ -7,7 +7,7 @@ Format: context → decision → consequences. Status: Proposed / Accepted / Sup
 ## ADR-001 — Monorepo rooted at the existing project folder
 **Status:** Accepted (2026-12-01)
 **Context:** The supplied material was in `E:\Lumora\reference`. The master prompt places `reference/` inside the monorepo.
-**Decision:** The Git repository root is `E:\Lumora`. The repository is named `lumora-elite-fitness` on GitHub. `reference/` contents are git-ignored except its README.
+**Decision:** The Git repository root is `E:\Lumora`. The GitHub repository is `MohamedAbdrabou12/LUMORA-ELITE-FITNESS` (created by the owner). `reference/` contents are git-ignored except its README.
 **Consequences:** Reference files stay untouched in place. CI (`scripts/check-forbidden-files.sh`) fails if anything under `reference/` other than the README is ever tracked.
 
 ## ADR-002 — Customer media excluded from Git
@@ -55,3 +55,19 @@ Format: context → decision → consequences. Status: Proposed / Accepted / Sup
 **Status:** Accepted
 **Context:** The prompt asks for a "dedicated feature branch for Phase 0". Phase 0 is documentation only.
 **Decision:** Use the `docs/*` prefix, following the branching convention in GIT_WORKFLOW.md.
+
+## ADR-011 — Pin the latest release of known-good majors
+**Status:** Accepted (2026-12-01)
+**Context:** The registry now has React Router 8, TypeScript 7, Vite 8 and Vitest 5. The documented architecture targets React Router 7.
+**Decision:** Pin the latest patch of React Router 7.18, Vite 7.3, TypeScript 5.9, ESLint 9, React 19.1, Tailwind 4.3 and Vitest **4.1.12**. Vitest 3 had critical advisories (GHSA-5gmw-xhrv-c9v3, GHSA-82fw-gwwq-j7x9) that are fixed in 4.1.12. Exact versions only (no `^`). Major upgrades arrive as separate, reviewed Dependabot PRs.
+**Consequences:** Predictable builds. `npm audit` reports 0 vulnerabilities at the time of writing. npm **11** is required (npm 10's arborist crashes resolving this tree). npm 11 also blocks package install scripts by default.
+
+## ADR-012 — Native PostgreSQL 17 for local development (Docker deferred)
+**Status:** Accepted (2026-12-01)
+**Context:** PostgreSQL 17.4 with pgAdmin 4 is already installed on the development machine as a Windows service. Docker Desktop is not installed, and WSL (which it needs) is not enabled. Installing it requires admin rights and a restart.
+**Decision:** Use the native PostgreSQL service for development and tests. `scripts/setup-local-db.ps1` creates separate owner (migrations) and app (runtime, DML-only) roles. CI uses a `postgres:17` service container with the same role split. Docker Compose is postponed until Docker is available, and is tracked in FEATURE_TRACKER.
+**Consequences:** No system changes needed now. Dev/prod parity is kept by matching the PostgreSQL major version (17) and the role model.
+
+## ADR-013 — Stacked branches while Phase 0 is in review
+**Status:** Accepted (2026-12-01)
+**Decision:** `feature/project-foundation` branches from `docs/phase-0-discovery`. Its PR targets the Phase 0 branch until Phase 0 merges, then it is retargeted to `main`. Nothing merges without owner approval.
