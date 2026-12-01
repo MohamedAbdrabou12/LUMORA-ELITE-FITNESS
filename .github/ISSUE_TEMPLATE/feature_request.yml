@@ -1,0 +1,53 @@
+name: Feature request
+description: Propose a new feature or improvement
+title: "feat: "
+labels: ["type: feature", "status: triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Business problem / goal
+      description: What business or user need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] …
+        - [ ] …
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Affected areas
+      description: Frontend components, backend modules, tables, API endpoints.
+  - type: textarea
+    id: security
+    attributes:
+      label: Security / privacy considerations
+      description: Personal data, consent, authentication, authorization.
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Roadmap phase
+      options:
+        - "Phase 0 — Discovery"
+        - "Phase 1 — Foundation"
+        - "Phase 2 — Core backend"
+        - "Phase 3 — Design system"
+        - "Phase 4 — Public website"
+        - "Phase 5 — Customer experience"
+        - "Phase 6 — Admin system"
+        - "Phase 7 — AI assistant"
+        - "Phase 8 — QA & optimization"
+        - "Phase 9 — Deployment preparation"
+        - "Unplanned"

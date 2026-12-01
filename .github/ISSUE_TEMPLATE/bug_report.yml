@@ -1,0 +1,69 @@
+name: Bug report
+description: Something isn't working as expected
+title: "fix: "
+labels: ["type: bug", "status: triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include customer personal data, passwords, tokens or OTP codes.**
+        Report security vulnerabilities privately (see SECURITY.md), not here.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See error …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Public website
+        - Booking / leads
+        - Authentication
+        - Customer dashboard
+        - Admin dashboard
+        - AI assistant
+        - Backend / API
+        - Infrastructure / CI
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g. iPhone 15 / Safari, Windows / Chrome 131, local Docker"
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - "Critical — blocks bookings, data loss, or security"
+        - "High — major feature broken"
+        - "Medium — workaround exists"
+        - "Low — cosmetic"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Redact any personal data first.
