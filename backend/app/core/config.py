@@ -1,0 +1,58 @@
+"""Central, environment-driven configuration."""
+
+from functools import lru_cache
+from typing import Literal
+
+from pydantic import SecretStr, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_PLACEHOLDER_MARKERS = ("change-me", "changeme", "placeholder")
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=(".env", "../.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_env: Literal["development", "test", "staging", "production"] = "development"
+    app_name: str = "Lumora Elite Fitness & Lifestyle API"
+    log_level: str = "INFO"
+
+    secret_key: SecretStr = SecretStr("change-me-development-only")
+    database_url: SecretStr = SecretStr(
+        "postgresql+asyncpg://lumora_app:change-me@localhost:5432/lumora_dev"
+    )
+    db_pool_size: int = 5
+    db_max_overflow: int = 5
+
+    # Comma-separated list of allowed browser origins.
+    cors_allowed_origins: str = "http://localhost:5173"
+    api_docs_enabled: bool = True
+
+    @property
+    def cors_origins(self) -> list[str]:
+        return [o.strip() for o in self.cors_allowed_origins.split(",") if o.strip()]
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env == "production"
+
+    @model_validator(mode="after")
+    def _refuse_insecure_production(self) -> "Settings":
+        if self.app_env in ("production", "staging"):
+            for name in ("secret_key", "database_url"):
+                value = getattr(self, name).get_secret_value().lower()
+                if any(marker in value for marker in _PLACEHOLDER_MARKERS):
+                    raise ValueError(f"{name} must be set to a real value in {self.app_env}")
+            if len(self.secret_key.get_secret_value()) < 32:
+                raise ValueError("secret_key must be at least 32 characters")
+            if "*" in self.cors_origins:
+                raise ValueError("Wildcard CORS origin is not allowed")
+        return self
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -47,4 +47,6 @@ Status: 🔴 blocks a phase · 🟠 needed before launch · 🟢 nice to have
 | OQ-20 | Should the booking form include a health-screening (PAR-Q) step? (Proposed: no; do it offline to avoid storing health data) | Phase 4 | 🟢 |
 | OQ-28 | Who are the admin and trainer users at launch (email addresses to provision)? | Phase 6 | 🟠 |
 | OQ-29 | Is a software **licence** wanted for this public repository? (Currently: all rights reserved, no licence file) | — | 🟢 |
-| OQ-30 | Docker Desktop is not installed on the development machine. OK to install it for local Postgres/Compose? | Phase 1 | 🔴 |
+| OQ-30 | ~~Docker Desktop is not installed.~~ **Resolved (ADR-012):** native PostgreSQL 17 + pgAdmin used; Docker optional later | Phase 1 | ✅ |
+| OQ-31 | Visual reference image: the ChatGPT share link cannot be opened without a logged-in session. Please upload the image file directly | Phase 3 design system | 🔴 |
+| OQ-32 | PostgreSQL superuser password is needed once, to run `scripts/setup-local-db.ps1` in your own terminal | Phase 1 DB verification | 🔴 |

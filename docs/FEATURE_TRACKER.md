@@ -2,18 +2,20 @@
 
 Legend: ⚪ not started · 🔵 in progress · 🟡 in review (PR open) · ✅ merged · ⛔ blocked
 
+Issue numbers for later phases: see the GitHub milestones (Phase 2–9, issues #8–#48).
+
 A feature is ✅ only once it is merged after owner approval, with tests and docs complete.
 
 | Phase | Feature | Branch | Issue | PR | Status |
 |---|---|---|---|---|---|
 | 0 | Repository bootstrap | `main` (initial commit) | — | — | ✅ |
-| 0 | Discovery documentation & backlog | `docs/phase-0-discovery` | — | — | 🟡 |
-| 1 | Monorepo tooling | `chore/monorepo-tooling` | | | ⚪ |
-| 1 | Frontend scaffold | `feature/frontend-scaffold` | | | ⚪ |
-| 1 | Backend scaffold | `feature/backend-scaffold` | | | ⚪ |
-| 1 | Database foundation | `feature/database-foundation` | | | ⚪ |
-| 1 | Docker Compose | `chore/docker-compose` | | | ⛔ OQ-30 |
-| 1 | CI pipelines | `chore/ci-pipelines` | | | ⚪ |
+| 0 | Discovery documentation & backlog | `docs/phase-0-discovery` | — | #49 | 🟡 |
+| 1 | Monorepo tooling (Prettier, ESLint, Ruff, mypy configs) | `feature/project-foundation` | #2 | #50 | 🟡 |
+| 1 | Frontend scaffold | `feature/project-foundation` | #3 | #50 | 🟡 |
+| 1 | Backend scaffold | `feature/project-foundation` | #4 | #50 | 🟡 |
+| 1 | Database foundation (models, migrations, seeds) | `feature/database-setup` | #5 | | ⚪ |
+| 1 | Docker Compose | `chore/docker-compose` | #6 | | ⏸ deferred (ADR-012) |
+| 1 | CI pipelines (frontend, backend + Postgres) | `feature/project-foundation` | #7 | #50 | 🟡 |
 | 2 | Packages API | `feature/packages-api` | | | ⚪ |
 | 2 | Email notifications | `feature/email-notifications` | | | ⚪ |
 | 2 | Email OTP auth | `feature/email-otp-auth` | | | ⚪ |
