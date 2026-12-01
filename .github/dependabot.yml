@@ -16,9 +16,15 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     groups:
+      # ESLint core and its shared config must move together (see #62).
+      eslint:
+        patterns: ["eslint", "@eslint/*", "typescript-eslint"]
       frontend-minor-patch:
         update-types: ["minor", "patch"]
     ignore:
+      # @types/node tracks the Node runtime major (22), not the latest types (see #63).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
       # React Router packages must move between majors together, in one
       # deliberate PR (ADR-011); piecemeal bumps break the build (see #56).
       - dependency-name: "react-router"
