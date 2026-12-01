@@ -1,0 +1,2 @@
+### Added
+- Admin CSV lead export (#35, backend): `GET /api/v1/admin/leads/export.csv` with the lead-list filters; admin only; formula-injection safe (cells starting with `= + - @`, tab or CR are prefixed with `'`, including `+971…` phones, which Excel then treats as text); UTF-8 with BOM for Arabic names; includes current consent per channel; no-store; 5,000-row cap; audited with filters and row count only.

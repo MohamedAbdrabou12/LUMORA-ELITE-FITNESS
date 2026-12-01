@@ -1,9 +1,10 @@
 """/api/v1/admin: staff-only lead management (admin = all leads, trainer = assigned only)."""
 
 import uuid
+from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.responses import Envelope, Meta
@@ -68,6 +69,24 @@ async def list_leads(
     request: Request, service: Read, filters: Annotated[LeadFilters, Query()]
 ) -> Envelope[Page[LeadSummary]]:
     return Envelope(data=await service.list_leads(filters), meta=_meta(request))
+
+
+@router.get("/leads/export.csv", response_class=Response)
+async def export_leads(
+    request: Request, service: Read, filters: Annotated[LeadFilters, Query()]
+) -> Response:
+    """Declared before /leads/{lead_id} so the literal path wins."""
+    body, rows = await service.export_csv(filters, _ip(request))
+    stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M")
+    return Response(
+        content=body,
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="lumora-leads-{stamp}.csv"',
+            "Cache-Control": "no-store",
+            "X-Export-Rows": str(rows),
+        },
+    )
 
 
 @router.get("/leads/{lead_id}")
