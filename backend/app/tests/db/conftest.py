@@ -26,6 +26,12 @@ pytestmark = pytest.mark.skipif(
 )
 
 
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Run the migration round-trip first, on a pristine schema. Later API tests leave
+    bookings that (correctly) block the seed downgrade's package deletion."""
+    items.sort(key=lambda item: 0 if "test_migrations" in item.nodeid else 1)
+
+
 def alembic_config() -> Config:
     cfg = Config(str(BACKEND_DIR / "alembic.ini"))
     cfg.set_main_option("script_location", str(BACKEND_DIR / "alembic"))

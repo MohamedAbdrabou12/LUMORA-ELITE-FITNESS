@@ -4,10 +4,11 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+> From 2026-12-01, new entries are added as fragments in [`docs/changes/`](changes/README.md) and folded in here at release time.
+
 ### Added
-- Passwordless email OTP (#10): enumeration-safe code requests, HMAC-stored single-use 6-digit codes (10 min, 5 attempts, 60 s cooldown, per-email/IP limits), revocable server-side sessions in HttpOnly/Secure/SameSite=Lax cookies (7 days customers, 12 h staff), double-submit CSRF on authenticated mutations, Origin allow-list check on all API mutations, signup links existing leads, `require_roles` guard.
-- Transactional email (#9): provider-agnostic backend (console for dev, SMTP with STARTTLS, in-memory for tests), HTML-escaped OTP and request-received templates; staging/production refuse to start with the console backend or SMTP without TLS.
 - Lead capture (#12): `POST /api/v1/bookings` with strict validation (E.164 phones, emirate rules), honeypot + minimum fill time, per-IP/per-email rate limits (429 + Retry-After), lead de-duplication by email or phone with an advisory lock, idempotency key and 10-minute duplicate suppression, per-channel opt-in consent ledger, first/last-touch attribution, audit log entries, and status rules from ADR-016.
+- Transactional email (#9): provider-agnostic backend (console for dev, SMTP with STARTTLS, in-memory for tests), HTML-escaped OTP and request-received templates; staging/production refuse to start with the console backend or SMTP without TLS.
 - Packages API (#8): `GET /api/v1/packages` and `/packages/{code}` from the seeded catalogue; prices as minor units + formatted AED; only public features (unverified claims hidden); cacheable for 5 minutes.
 - `.editorconfig` and pre-commit hooks (private-key detection, large files, YAML/JSON, Ruff, forbidden files); Dependabot ignores piecemeal React Router major bumps (#2).
 - Database foundation (#5): SQLAlchemy models for 17 tables, migration `0001_initial_schema`, seed migration `0002` (roles + packages verbatim from the brochure, with a DB check that total = sessions × per-session price), media approval workflow, lead lifecycle rules. Tests: migration round-trip + model/migration sync, integrity tests run as the least-privilege role. `setup-local-db.ps1` now inspects, backs up and reuses the existing `Lumora_DB` non-destructively.

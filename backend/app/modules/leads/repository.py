@@ -1,6 +1,7 @@
 import uuid
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.leads.models import Lead, MarketingConsent
@@ -32,6 +33,6 @@ class LeadRepository:
             select(MarketingConsent.channel, MarketingConsent.granted)
             .where(MarketingConsent.lead_id == lead_id)
             .order_by(MarketingConsent.channel, MarketingConsent.created_at.desc())
-            .distinct(MarketingConsent.channel)
+            .ext(distinct_on(MarketingConsent.channel))
         )
-        return dict(rows.tuples())
+        return dict(rows.all())
