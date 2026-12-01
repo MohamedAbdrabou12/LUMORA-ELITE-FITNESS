@@ -1,6 +1,41 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { ApiError, apiRequest } from "./api";
+import { ApiError, apiRequest, postJson, readCookie } from "./api";
+
+describe("CSRF handling", () => {
+  it("reads cookies by exact name", () => {
+    expect(readCookie("lumora_csrf", "a=1; lumora_csrf=tok%3D; lumora_csrf_x=no")).toBe("tok=");
+    expect(readCookie("missing", "a=1")).toBeNull();
+  });
+
+  it("sends the CSRF header on mutations but not on reads", async () => {
+    document.cookie = "lumora_csrf=abc123; path=/";
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation(async () => jsonResponse(200, { data: {}, meta: { request_id: null } }));
+
+    await apiRequest("/me", {}, fetchMock);
+    await apiRequest("/me", { method: "PATCH", body: "{}" }, fetchMock);
+
+    const getHeaders = fetchMock.mock.calls[0]?.[1]?.headers as Record<string, string>;
+    const patchHeaders = fetchMock.mock.calls[1]?.[1]?.headers as Record<string, string>;
+    expect(getHeaders["X-CSRF-Token"]).toBeUndefined();
+    expect(patchHeaders["X-CSRF-Token"]).toBe("abc123");
+    expect(patchHeaders["Content-Type"]).toBe("application/json");
+    document.cookie = "lumora_csrf=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+  });
+
+  it("postJson serializes the body", async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(jsonResponse(201, { data: { ok: true }, meta: { request_id: null } }));
+    vi.stubGlobal("fetch", fetchMock);
+    await postJson("/bookings", { a: 1 });
+    expect(fetchMock.mock.calls[0]?.[1]?.body).toBe('{"a":1}');
+    expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("POST");
+    vi.unstubAllGlobals();
+  });
+});
 
 function jsonResponse(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
