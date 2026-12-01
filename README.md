@@ -53,7 +53,7 @@ See [docs/DEVELOPMENT_SETUP.md](docs/DEVELOPMENT_SETUP.md) for the full guide. I
 pwsh -File scripts/setup-local-db.ps1                 # one time: local PostgreSQL roles + backend/.env
 cd backend; py -3.12 -m venv .venv; .venv\Scripts\python -m pip install -r requirements\dev.txt
 .venv\Scripts\python -m uvicorn app.main:app --reload # http://localhost:8000/api/v1/docs
-cd ..rontend; npx npm@11 ci; npm run dev             # http://localhost:5173
+cd ..\frontend; npx npm@11 ci; npm run dev             # http://localhost:5173
 ```
 
 Never commit `.env` files.
