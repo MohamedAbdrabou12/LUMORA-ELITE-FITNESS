@@ -1,0 +1,66 @@
+{
+  "_about": "Crop manifest for client transformation composites. Coordinates are in ORIGINAL pixels of the files inside reference/جيم.zip (original archive order 1-8). Originals are never modified. Crops remove frames, gutters and third-party text overlays only; bodies are never altered. Before/after panels of one person always get identical treatment.",
+  "consent": "Owner confirmed on 2026-12-02 that the people pictured agreed to website and marketing use (recorded in docs/MEDIA_INVENTORY.md).",
+  "pairs": [
+    {
+      "id": "t1",
+      "source": "WhatsApp Image 2026-11-29 at 1.35.35 PM.jpeg",
+      "archive_index": 1,
+      "before": [30, 30, 1984, 3970],
+      "after": [2016, 30, 3970, 3970],
+      "notes": "Clean two-panel composite."
+    },
+    {
+      "id": "t2",
+      "source": "WhatsApp Image 2026-11-29 at 1.35.35 PM (1).jpeg",
+      "archive_index": 2,
+      "before": [2, 185, 580, 1165],
+      "after": [604, 185, 1177, 1165],
+      "notes": "Social-story screenshot: emoji year labels and grey bands cropped out. Low resolution, so gallery/social only."
+    },
+    {
+      "id": "t3",
+      "source": "WhatsApp Image 2026-11-29 at 1.35.36 PM.jpeg",
+      "archive_index": 3,
+      "before": [30, 30, 1984, 3970],
+      "after": [2016, 30, 3970, 3970],
+      "notes": "Clean two-panel composite."
+    },
+    {
+      "id": "t4",
+      "source": "WhatsApp Image 2026-11-29 at 1.35.36 PM (1).jpeg",
+      "archive_index": 4,
+      "before": [28, 30, 1993, 3766],
+      "after": [2024, 30, 3966, 3766],
+      "notes": "Clean two-panel composite."
+    },
+    {
+      "id": "t5",
+      "source": "WhatsApp Image 2026-11-29 at 1.35.36 PM (2).jpeg",
+      "archive_index": 5,
+      "before": [24, 258, 583, 1388],
+      "after": [599, 258, 1157, 1388],
+      "notes": "Caption ('Two and half months') cropped out; the duration is unverified and not published. Low resolution."
+    },
+    {
+      "id": "t8",
+      "source": "WhatsApp Image 2026-11-29 at 1.35.37 PM (1).jpeg",
+      "archive_index": 8,
+      "before": [0, 0, 527, 1067],
+      "after": [163, 1310, 1025, 2096],
+      "notes": "Story layout: side-view before + flexing after. Caption with an unverified numeric claim ('10.2kg fat down') cropped out and not published. Back-view before panel not used."
+    }
+  ],
+  "excluded": [
+    {
+      "archive_index": 6,
+      "source": "WhatsApp Image 2026-11-29 at 1.35.36 PM (3).jpeg",
+      "reason": "Another business's advertisement (JR Fitness logo, '@fareed bin majeed', rupee price, 'online training'). Owner rule: do not use other brands' images as Lumora assets."
+    },
+    {
+      "archive_index": 7,
+      "source": "WhatsApp Image 2026-11-29 at 1.35.37 PM.jpeg",
+      "reason": "A large third-party gym logo is painted on the wall directly behind the subject in both 'after' panels and can't be cropped without cutting the person. Held back pending owner review."
+    }
+  ]
+}

@@ -117,3 +117,10 @@ docker-compose.override.yml
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# Marketing exports (social/ads/video) are deliverables, not source code.
+media/exports/
+
+# Client photos (ADR-002): never in this public repository. Served locally from disk in
+# development; deployed to private object storage/CDN (docs/MEDIA_INVENTORY.md).
+frontend/public/media/transformations/
