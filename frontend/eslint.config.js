@@ -10,6 +10,11 @@ export default tseslint.config(
   ...tseslint.configs.strict,
   jsxA11y.flatConfigs.recommended,
   {
+    // Node scripts (e.g. the e2e static server).
+    files: ["**/*.mjs"],
+    languageOptions: { globals: globals.node },
+  },
+  {
     // Plain browser scripts served as-is (e.g. the pre-paint theme script).
     files: ["public/**/*.js"],
     languageOptions: { globals: globals.browser, sourceType: "script" },
