@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     database_url: SecretStr = SecretStr(
         "postgresql+asyncpg://lumora_app:change-me@localhost:5432/lumora_dev"
     )
+    # Schema-owner URL used only by Alembic (never by the running app). Falls back to
+    # DATABASE_URL, which for the least-privilege runtime role cannot run DDL by design.
+    migrations_database_url: SecretStr | None = None
     db_pool_size: int = 5
     db_max_overflow: int = 5
 

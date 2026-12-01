@@ -1,7 +1,7 @@
 """Staff lead management. Every mutation is scoped, validated and audited."""
 
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import status
@@ -13,6 +13,7 @@ from app.modules.admin.export import EXPORT_ROW_LIMIT, current_consents, render_
 from app.modules.admin.repository import AdminRepository, StaffScope
 from app.modules.admin.schemas import (
     ActivityView,
+    AnalyticsFilters,
     AssignmentUpdate,
     BookingAdminView,
     ConsentView,
@@ -22,11 +23,17 @@ from app.modules.admin.schemas import (
     LeadSummary,
     NoteCreate,
     NoteView,
+    Overview,
+    PackageStats,
     Page,
+    RecentCounts,
+    SegmentStats,
+    SourceAnalytics,
     TrainerRef,
 )
 from app.modules.audit.service import record
 from app.modules.leads.domain import (
+    EMIRATES,
     InvalidTransitionError,
     LeadStatus,
     allowed_transitions,
@@ -36,6 +43,7 @@ from app.modules.leads.models import AdminNote, Lead
 from app.modules.trainers.models import Trainer
 
 _NOT_FOUND = "Lead not found."
+UNKNOWN_EMIRATE = "unknown"
 
 
 class ForbiddenActionError(AppError):
@@ -292,3 +300,52 @@ class AdminService:
                 },
             )
         return body, total
+
+    # --- Analytics. Read-only; a trainer gets the same aggregates over assigned leads only. ---
+
+    async def overview(self, filters: AnalyticsFilters) -> Overview:
+        now = datetime.now(UTC)
+        since_7, since_30 = now - timedelta(days=7), now - timedelta(days=30)
+        leads, leads_7, leads_30 = await self.repo.lead_totals(
+            self.scope, filters, since_7, since_30
+        )
+        bookings, bookings_7, bookings_30 = await self.repo.booking_totals(
+            self.scope, filters, since_7, since_30
+        )
+        by_status = dict.fromkeys(LeadStatus, 0)
+        for lead_status, count in await self.repo.leads_by_status(self.scope, filters):
+            by_status[lead_status] = count
+        return Overview(
+            total_leads=leads,
+            total_bookings=bookings,
+            leads_by_status=by_status,
+            new_leads=RecentCounts(last_7_days=leads_7, last_30_days=leads_30),
+            new_bookings=RecentCounts(last_7_days=bookings_7, last_30_days=bookings_30),
+        )
+
+    async def package_analytics(self, filters: AnalyticsFilters) -> list[PackageStats]:
+        bookings = dict(await self.repo.bookings_by_package(self.scope, filters))
+        converted = dict(await self.repo.conversions_by_package(self.scope, filters))
+        return [
+            PackageStats(
+                package=code, bookings=bookings.get(code, 0), converted_leads=converted.get(code, 0)
+            )
+            for code in await self.repo.package_codes()
+        ]
+
+    async def source_analytics(self, filters: AnalyticsFilters) -> SourceAnalytics:
+        by_source = await self.repo.leads_by_source(self.scope, filters)
+        by_campaign = await self.repo.leads_by_campaign(self.scope, filters)
+        return SourceAnalytics(
+            by_source=[SegmentStats(key=k, leads=n, converted=c) for k, n, c in by_source],
+            by_campaign=[SegmentStats(key=k, leads=n, converted=c) for k, n, c in by_campaign],
+        )
+
+    async def emirate_analytics(self, filters: AnalyticsFilters) -> list[SegmentStats]:
+        """Every emirate plus "unknown" (no emirate given), zero-filled, in a stable order."""
+        rows = await self.repo.leads_by_emirate(self.scope, filters, UNKNOWN_EMIRATE)
+        found = {key: SegmentStats(key=key, leads=n, converted=c) for key, n, c in rows}
+        return [
+            found.get(key) or SegmentStats(key=key, leads=0, converted=0)
+            for key in (*EMIRATES, UNKNOWN_EMIRATE)
+        ]
