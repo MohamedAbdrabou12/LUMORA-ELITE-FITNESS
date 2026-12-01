@@ -1,0 +1,10 @@
+"""Versioned API router: everything is mounted under /api/v1."""
+
+from fastapi import APIRouter
+
+from app.modules.health.router import router as health_router
+
+API_V1_PREFIX = "/api/v1"
+
+api_router = APIRouter(prefix=API_V1_PREFIX)
+api_router.include_router(health_router)
