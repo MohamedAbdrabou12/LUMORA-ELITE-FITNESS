@@ -1,0 +1,2 @@
+### Changed
+- OpenAPI documentation polish (#15): every route has a summary and description; tags are described; the API description covers versioning, cookie-session auth with the `X-CSRF-Token` header, and the response envelope; error responses (400/401/403/404/409/422/429/503 as applicable) are documented per route with a shared `ErrorEnvelope` schema; request examples (fake data only) on booking, OTP, profile, consent, lead status and note payloads. No runtime behaviour or response-shape changes. Interactive docs at `/api/v1/docs` (disabled in production).

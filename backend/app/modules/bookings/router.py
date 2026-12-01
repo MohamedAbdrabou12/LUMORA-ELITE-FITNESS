@@ -7,7 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Header, Request, Respon
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
-from app.core.responses import Envelope, Meta
+from app.core.responses import Envelope, Meta, error_responses
 from app.core.security import keyed_hash
 from app.db.session import get_session
 from app.modules.bookings.schemas import BookingCreate, BookingCreated
@@ -36,7 +36,19 @@ def get_booking_service(
     return BookingService(session, settings)
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
+@router.post(
+    "",
+    status_code=status.HTTP_201_CREATED,
+    summary="Submit a booking request",
+    description="Public lead capture; no account needed. Creates or updates the lead, records "
+    "the booking request and the consent given, and emails a receipt. This is a request, not "
+    "a confirmed booking. Send an `Idempotency-Key` header so a retry returns the original "
+    "reference with 200 instead of creating a duplicate. Rate limited per IP and per contact.",
+    responses={
+        200: {"model": Envelope[BookingCreated], "description": "Replay of an earlier request."},
+        **error_responses(400, 403, 422, 429),
+    },
+)
 async def create_booking(
     payload: BookingCreate,
     request: Request,

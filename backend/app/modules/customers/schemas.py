@@ -15,7 +15,13 @@ class ProfileOut(BaseModel):
 
 
 class ProfileUpdate(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True,
+        json_schema_extra={
+            "examples": [{"full_name": "Sara Example", "phone": "+971 50 000 0000"}]
+        },
+    )
 
     full_name: str | None = Field(default=None, min_length=2, max_length=120)
     phone: str | None = Field(default=None, min_length=6, max_length=32)
@@ -56,7 +62,10 @@ class MyBooking(BaseModel):
 
 
 class ConsentPreferences(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={"examples": [{"email": True, "whatsapp": False, "phone": False}]},
+    )
 
     email: bool
     whatsapp: bool
