@@ -50,9 +50,9 @@ Dependencies on [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) are noted as `⛔ OQ-xx`.
 | `feature/homepage` | All 12 homepage sections ⛔ OQ-05, OQ-07, OQ-21 |
 | `feature/programs-page` | Package cards, comparison, select → booking ⛔ OQ-08 |
 | `feature/booking-flow` | Multi-step form wired to the API; confirmation |
-| `feature/about-page` | ⛔ OQ-03, OQ-04, OQ-06 |
+| `feature/about-page` | Brand story, philosophy, services, trainers, locations, contact CTA ⛔ OQ-03, OQ-04, OQ-06 |
 | `feature/transformations-gallery` | Verified stories + labelled samples ⛔ OQ-01, OQ-02 |
-| `feature/contact-page` | ⛔ OQ-22 |
+| `feature/contact-page` | WhatsApp, phone, contact form, email/social placeholders ⛔ OQ-22 |
 | `feature/seo-foundation` | Pre-rendering, meta, OG, sitemap, robots, JSON-LD |
 | `feature/legal-pages` | Privacy policy and terms (owner and legal review) ⛔ OQ-19, OQ-24 |
 
