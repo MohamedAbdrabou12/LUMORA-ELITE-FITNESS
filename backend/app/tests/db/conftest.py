@@ -85,6 +85,13 @@ async def _cleanup_api_test_data() -> AsyncIterator[None]:
         await connection.execute(
             text("DELETE FROM otp_codes WHERE email_normalized LIKE :p"), {"p": pattern}
         )
+        await connection.execute(
+            text(
+                "DELETE FROM trainers WHERE user_id IN "
+                "(SELECT id FROM users WHERE email_normalized LIKE :p)"
+            ),
+            {"p": pattern},
+        )
         # Cascades to user_sessions and user_roles; leads.user_id is SET NULL.
         await connection.execute(
             text("DELETE FROM users WHERE email_normalized LIKE :p"), {"p": pattern}
