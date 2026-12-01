@@ -9,21 +9,21 @@ A feature is ✅ only once it is merged after owner approval, with tests and doc
 | Phase | Feature | Branch | Issue | PR | Status |
 |---|---|---|---|---|---|
 | 0 | Repository bootstrap | `main` (initial commit) | — | — | ✅ |
-| 0 | Discovery documentation & backlog | `docs/phase-0-discovery` | — | #49 | 🟡 |
-| 1 | Monorepo tooling (Prettier, ESLint, Ruff, mypy configs) | `feature/project-foundation` | #2 | #50 | 🟡 |
-| 1 | Frontend scaffold | `feature/project-foundation` | #3 | #50 | 🟡 |
-| 1 | Backend scaffold | `feature/project-foundation` | #4 | #50 | 🟡 |
-| 1 | Database foundation (models, migrations, seeds) | `feature/database-setup` | #5 | | ⚪ |
+| 0 | Discovery documentation & backlog | `docs/phase-0-discovery` | — | #49 | ✅ |
+| 1 | Monorepo tooling (Prettier, ESLint, Ruff, mypy, EditorConfig, pre-commit) | `feature/project-foundation`, `chore/monorepo-tooling` | #2 | #51, #60 | ✅ |
+| 1 | Frontend scaffold | `feature/project-foundation` | #3 | #51 | ✅ |
+| 1 | Backend scaffold | `feature/project-foundation` | #4 | #51 | ✅ |
+| 1 | Database foundation (models, migrations, seeds) | `feature/database-setup` | #5 | #66 | ✅ |
 | 1 | Docker Compose | `chore/docker-compose` | #6 | | ⏸ deferred (ADR-012) |
-| 1 | CI pipelines (frontend, backend + Postgres) | `feature/project-foundation` | #7 | #50 | 🟡 |
-| 2 | Packages API | `feature/packages-api` | | | ⚪ |
-| 2 | Email notifications | `feature/email-notifications` | | | ⚪ |
-| 2 | Email OTP auth | `feature/email-otp-auth` | | | ⚪ |
-| 2 | RBAC | `feature/rbac` | | | ⚪ |
-| 2 | Lead capture API | `feature/lead-capture-api` | | | ⚪ |
-| 2 | Customer API | `feature/customer-api` | | | ⚪ |
-| 2 | Admin leads API | `feature/admin-leads-api` | | | ⚪ |
-| 3 | Design tokens & theming | `feature/design-tokens-theming` | | | ⚪ |
+| 1 | CI pipelines (frontend, backend + Postgres) | `feature/project-foundation` | #7 | #51 | ✅ |
+| 2 | Packages API | `feature/packages-api` | #8 | #68 | ✅ |
+| 2 | Email notifications | `feature/email-notifications` | #9 | #70 | ✅ |
+| 2 | Email OTP auth | `feature/email-otp-auth` | #10 | | 🔵 |
+| 2 | RBAC | `feature/rbac` | #11 | | 🔵 (`require_roles` in #10; matrix with admin API) |
+| 2 | Lead capture API | `feature/lead-capture-api` | #12 | #71 | ✅ |
+| 2 | Customer API | `feature/customer-api` | #13 | | ⚪ |
+| 2 | Admin leads API | `feature/admin-leads-api` | #14 | | ⚪ |
+| 3 | Design tokens & theming | `feature/design-tokens-theming` | #16 | | ⛔ OQ-31 (reference image) |
 | 3 | UI primitives | `feature/ui-primitives` | | | ⚪ |
 | 3 | Navigation & footer | `feature/navigation-footer` | | | ⚪ |
 | 3 | Motion system | `feature/motion-system` | | | ⚪ |

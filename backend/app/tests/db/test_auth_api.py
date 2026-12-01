@@ -257,8 +257,8 @@ async def test_staff_sessions_are_short_lived(
     assert sorted(r.json()["data"]["roles"]) == ["admin", "customer"]
     [(hours,)] = await fetch(
         app_engine,
-        "SELECT round(extract(epoch FROM max(expires_at) - now()) / 3600) FROM user_sessions "
-        "WHERE user_id = CAST(:u AS uuid)",
+        "SELECT round(extract(epoch FROM expires_at - now()) / 3600) FROM user_sessions "
+        "WHERE user_id = CAST(:u AS uuid) ORDER BY created_at DESC LIMIT 1",
         u=user_id,
     )
     assert int(hours) == 12

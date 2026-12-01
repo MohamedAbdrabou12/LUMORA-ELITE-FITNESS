@@ -11,7 +11,7 @@ Every feature, fix or change goes through these 12 steps. A feature is **not com
 | 5 | **Test** | All relevant checks run locally (see the matrix below) |
 | 6 | **Fix** | Every failure fixed. Nothing skipped or hidden |
 | 7 | **Regression review** | Existing behaviour confirmed intact; full test suite run |
-| 8 | **Document** | Docs, API docs, `CHANGELOG.md` and `FEATURE_TRACKER.md` updated |
+| 8 | **Document** | Docs, API docs, a changelog fragment in `docs/changes/`, and `FEATURE_TRACKER.md` updated |
 | 9 | **Commit & push** | Conventional commits; staged files inspected for secrets |
 | 10 | **Pull request** | Template filled in with actual results |
 | 11 | **Final review** | Full diff reviewed once more on GitHub |

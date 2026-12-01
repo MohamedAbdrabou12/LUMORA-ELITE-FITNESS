@@ -27,16 +27,6 @@ class Settings(BaseSettings):
     db_pool_size: int = 5
     db_max_overflow: int = 5
 
-    # Transactional email (OTP codes, request confirmations). Never marketing.
-    email_backend: Literal["console", "smtp", "memory"] = "console"
-    email_from: str = "Lumora <no-reply@example.com>"
-    smtp_host: str = "localhost"
-    smtp_port: int = 587
-    smtp_username: str = ""
-    smtp_password: SecretStr = SecretStr("")
-    smtp_use_tls: bool = True
-    smtp_timeout_seconds: int = 15
-
     # Lead capture / anti-spam (DB-backed limits, ADR-007).
     booking_limit_per_ip_hour: int = 5
     booking_limit_per_email_hour: int = 3
@@ -58,6 +48,16 @@ class Settings(BaseSettings):
     session_ttl_customer_hours: int = 168
     session_ttl_staff_hours: int = 12
     cookie_secure: bool = True  # browsers accept Secure cookies on http://localhost
+
+    # Transactional email (OTP codes, request confirmations). Never marketing.
+    email_backend: Literal["console", "smtp", "memory"] = "console"
+    email_from: str = "Lumora <no-reply@example.com>"
+    smtp_host: str = "localhost"
+    smtp_port: int = 587
+    smtp_username: str = ""
+    smtp_password: SecretStr = SecretStr("")
+    smtp_use_tls: bool = True
+    smtp_timeout_seconds: int = 15
 
     # Comma-separated list of allowed browser origins.
     cors_allowed_origins: str = "http://localhost:5173"

@@ -1,34 +1,38 @@
 # Project Status
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-01 (verified against GitHub and CI, not from memory)_
 
 | Phase | Status |
 |---|---|
-| 0 — Repository & discovery | 🟡 PR #49 open, CI green, awaiting owner approval |
-| 1 — Foundation | 🟡 PR #50 open (stacked on #49), CI green; database setup next |
-| 2–9 | ⚪ Not started |
+| 0 — Repository & discovery | ✅ Merged (#49) |
+| 1 — Foundation | ✅ Merged (#51, #60, #66). Docker Compose deferred (ADR-012) |
+| 2 — Core backend | 🔵 In progress: packages (#68) ✅, email (#70) ✅, lead capture (#71) ✅, OTP auth (#10) and customer API (#13) in review |
+| 3 — Design system | ⛔ Blocked on the visual reference image (OQ-31) |
+| 4–9 | ⚪ Not started |
 
-## Verified working (2026-12-01)
-- **Backend:** FastAPI app factory, `/api/v1/health/live` and `/health/ready`, error envelope, request IDs, security headers, CORS allow-list, redacting structured logs, production config guard. Ruff, mypy (strict) and pytest: 12 passed, 1 skipped (needs DB).
-- **Frontend:** React Router 7 (pre-rendered `/`), TanStack Query, Tailwind 4, typed API client. ESLint, `tsc`, Vitest (6 passed), production build, Playwright (9 passed on desktop, tablet and mobile Chromium).
-- **Integration:** browser → Vite proxy → FastAPI verified manually. Readiness correctly reports the DB unreachable until credentials exist.
-- **Dependencies:** `npm audit` 0 vulnerabilities (after the Vitest 4 upgrade).
+## Verified working
+- **API (`/api/v1`)**: health (live/ready), packages (brochure-seeded, unverified claims hidden), transactional email (console/SMTP/memory), **booking requests** (validation, dedup, consent ledger, rate limits, audit).
+- **Database**: 17 tables, migrations `0001`/`0002`, brochure prices protected by a DB check, consent-gated media/testimonials, least-privilege runtime role. CI runs the migration round-trip, a model↔migration drift check, and integrity tests against PostgreSQL 17.
+- **CI on `main`**: repository hygiene (gitleaks, forbidden files), backend (Ruff, mypy strict, pytest with PostgreSQL, pip-audit), frontend (format, ESLint, tsc, Vitest, build, Playwright on 3 viewports, npm audit).
+- **Repository**: `main` protected (PR + required checks + linear history), Dependabot alerts/updates, secret scanning and push protection.
 
-## Blockers
+## Blockers needing the owner
 | Blocker | Impact | Owner action |
 |---|---|---|
-| PostgreSQL superuser password unknown (OQ-32) | Cannot create the Lumora roles/DBs, run migrations or DB tests | Run `scripts/setup-local-db.ps1` once |
-| Visual reference image inaccessible (OQ-31) | Phase 3 design tokens cannot be extracted | Upload the image file |
-| Transformation photo provenance (OQ-01/02) | No real client stories can be published | Confirm per image |
+| Local DB setup not run yet (`backend/.env` absent) | Local verification against `Lumora_DB` and pgAdmin pending (CI covers PostgreSQL) | Run `pwsh -File scripts\setup-local-db.ps1` (as `postgres` if `mohamed` lacks CREATE on `Lumora_DB`) |
+| Visual reference image inaccessible (OQ-31) | Phase 3 design system and all public pages | Upload the image file |
+| Transformation photo provenance (OQ-01/02) | No real client stories | Confirm per image |
+| ESLint 10 blocked by `eslint-plugin-jsx-a11y` | Stay on ESLint 9 (accessibility lint kept) | None |
+
+## Dependency decisions
+Closed without merging, with reasons on each PR: #56 (React Router 8 node package alone), #62 (`@eslint/js` 10 with ESLint 9), #63 (Node 26 types on a Node 22 runtime), #69 (ESLint 10; jsx-a11y unsupported).
 
 ## Progress log
 | Date | Entry |
 |---|---|
-| 2026-12-01 | Environment inspected (Git 2.49, Node 22.16, npm 10.9, Python 3.12.0; Docker absent). GitHub CLI 2.106.0 installed via winget. |
-| 2026-12-01 | Local repository initialized at `E:\Lumora`; bootstrap commit on `main`. |
-| 2026-12-01 | Brochure and 8 archive images inspected; asset inventory written; provenance concerns raised. |
-| 2026-12-01 | Phase 0 documentation drafted on `docs/phase-0-discovery`. |
-| 2026-12-01 | Owner supplied repo `MohamedAbdrabou12/LUMORA-ELITE-FITNESS` (verified public and empty via `git ls-remote`). |
-| 2026-12-01 | Found native PostgreSQL 17.4 + pgAdmin 4 at `E:\PostgreSql` (service running, localhost-only `pg_hba`). Docker deferred (ADR-012). |
-| 2026-12-01 | Phase 1 foundation implemented and tested locally on `feature/project-foundation`. |
-| 2026-12-01 | GitHub CLI authenticated as MohamedAbdrabou12 (device flow in a separate Chrome profile). Branches pushed; Dependabot alerts/updates, secret scanning, push protection, private vulnerability reporting enabled; `main` protected. 9 milestones + 47 backlog issues created. PRs #49 (Phase 0) and #50 (Phase 1) opened; all CI green. |
+| 2026-12-01 | Environment inspected; GitHub CLI installed; repo initialized; Phase 0 docs written. |
+| 2026-12-01 | GitHub authenticated as MohamedAbdrabou12; repo `LUMORA-ELITE-FITNESS` connected; protections enabled; 47 backlog issues created. |
+| 2026-12-01 | Owner merged #49/#51. 10 Dependabot PRs merged after full CI; 4 closed as incompatible. |
+| 2026-12-01 | #60 hooks/EditorConfig, #66 database, #68 packages API, #70 email merged (all CI green). Issues #2–#5, #7–#9 closed with evidence. |
+| 2026-12-01 | Lead capture #71 merged after CI caught two SQLAlchemy 2.1 deprecations and a test-order dependency (all fixed). Issue #12 closed. |
+| 2026-12-01 | Process: changelog moved to per-PR fragments (`docs/changes/`) to end recurring CHANGELOG conflicts. |
