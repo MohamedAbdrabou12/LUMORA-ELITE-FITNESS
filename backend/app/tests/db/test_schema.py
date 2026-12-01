@@ -1,6 +1,7 @@
 """Integrity tests against real PostgreSQL, executed as the least-privilege app role."""
 
 import uuid
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -238,13 +239,16 @@ async def test_booking_integrity_and_cascade(conn: AsyncConnection) -> None:
 
 async def test_consent_history_latest_row_wins(conn: AsyncConnection) -> None:
     lead_id = await insert_lead(conn)
-    for granted, ts in ((True, "2026-01-01"), (False, "2026-02-01")):
+    for granted, ts in (
+        (True, datetime(2026, 1, 1, tzinfo=UTC)),
+        (False, datetime(2026, 2, 1, tzinfo=UTC)),
+    ):
         await conn.execute(
             text(
                 "INSERT INTO marketing_consents (id, lead_id, channel, granted, "
                 "consent_text_version, source, created_at) "
                 "VALUES (gen_random_uuid(), :l, 'whatsapp', :g, '2026-12-v1', 'booking_form', "
-                "CAST(:ts AS timestamptz))"
+                ":ts)"
             ),
             {"l": lead_id, "g": granted, "ts": ts},
         )
