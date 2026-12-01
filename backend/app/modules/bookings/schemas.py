@@ -58,6 +58,28 @@ class Attribution(Strict):
 
 
 class BookingCreate(Strict):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "full_name": "Sara Example",
+                    "email": "sara@example.com",
+                    "phone": "+971 50 000 0000",
+                    "country": "AE",
+                    "emirate": "dubai",
+                    "area": "Dubai Marina",
+                    "location_type": "home",
+                    "fitness_goal": "strength",
+                    "package_code": "gold",
+                    "preferred_schedule": {"days": ["mon", "wed"], "time_windows": ["morning"]},
+                    "notes": "Prefers early sessions.",
+                    "marketing_consent": {"email": True, "whatsapp": False, "phone": False},
+                    "attribution": {"utm_source": "instagram", "utm_campaign": "spring-launch"},
+                }
+            ]
+        }
+    )
+
     full_name: str = Field(min_length=2, max_length=120)
     email: EmailStr = Field(max_length=254)
     phone: str = Field(min_length=6, max_length=32)

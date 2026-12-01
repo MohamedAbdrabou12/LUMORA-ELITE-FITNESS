@@ -101,6 +101,16 @@ class LeadDetail(LeadSummary):
 
 
 class LeadStatusUpdate(Strict):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {"status": "CONTACTED"},
+                {"status": "LOST", "lost_reason": "Chose another provider."},
+                {"status": "CONVERTED", "converted_package": "gold"},
+            ]
+        }
+    )
+
     status: LeadStatus
     lost_reason: str | None = Field(default=None, min_length=3, max_length=500)
     converted_package: str | None = Field(default=None, pattern=r"^[a-z0-9-]{1,32}$")
@@ -119,6 +129,10 @@ class AssignmentUpdate(Strict):
 
 
 class NoteCreate(Strict):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"body": "Called, prefers weekday mornings."}]}
+    )
+
     body: str = Field(min_length=1, max_length=4000)
 
 
