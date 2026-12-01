@@ -56,4 +56,5 @@ def test_converted_is_terminal() -> None:
 
 
 def test_auto_booking_requested_sources() -> None:
-    assert frozenset({S.NEW, S.CONTACTED, S.INTERESTED}) == AUTO_BOOKING_REQUESTED_FROM
+    assert frozenset({S.CONTACTED, S.INTERESTED}) == AUTO_BOOKING_REQUESTED_FROM
+    assert S.NEW not in AUTO_BOOKING_REQUESTED_FROM  # uncontacted leads stay NEW

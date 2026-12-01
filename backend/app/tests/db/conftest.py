@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 from alembic import command
 from alembic.config import Config
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine, create_async_engine
 
 BACKEND_DIR = Path(__file__).resolve().parents[3]
@@ -23,6 +24,12 @@ pytestmark = pytest.mark.skipif(
     not (OWNER_URL and APP_URL),
     reason="TEST_DATABASE_URL and TEST_MIGRATIONS_DATABASE_URL not set",
 )
+
+
+def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
+    """Run the migration round-trip first, on a pristine schema. Later API tests leave
+    bookings that (correctly) block the seed downgrade's package deletion."""
+    items.sort(key=lambda item: 0 if "test_migrations" in item.nodeid else 1)
 
 
 def alembic_config() -> Config:
@@ -43,6 +50,35 @@ def migrated_db() -> None:
 async def app_engine(migrated_db: None) -> AsyncIterator[AsyncEngine]:
     engine = create_async_engine(APP_URL)
     yield engine
+    await engine.dispose()
+
+
+TEST_EMAIL_DOMAIN = "example.com"
+TEST_EMAIL_PREFIX = "lumora-test-"
+
+
+@pytest.fixture(scope="session", autouse=True)
+async def _cleanup_api_test_data() -> AsyncIterator[None]:
+    """API tests commit real rows; remove everything created with test emails afterwards."""
+    yield
+    if not (OWNER_URL and APP_URL):
+        return
+    engine = create_async_engine(APP_URL)
+    pattern = f"{TEST_EMAIL_PREFIX}%@{TEST_EMAIL_DOMAIN}"
+    async with engine.begin() as connection:
+        await connection.execute(
+            text(
+                "DELETE FROM activity_logs WHERE entity_id IN ("
+                " SELECT id FROM leads WHERE email_normalized LIKE :p"
+                " UNION SELECT b.id FROM bookings b JOIN leads l ON l.id = b.lead_id"
+                "  WHERE l.email_normalized LIKE :p)"
+            ),
+            {"p": pattern},
+        )
+        # Cascades to bookings, marketing_consents and admin_notes.
+        await connection.execute(
+            text("DELETE FROM leads WHERE email_normalized LIKE :p"), {"p": pattern}
+        )
     await engine.dispose()
 
 
