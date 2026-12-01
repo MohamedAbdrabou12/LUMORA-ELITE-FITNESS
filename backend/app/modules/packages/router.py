@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Path, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.responses import Envelope, Meta
+from app.core.responses import Envelope, Meta, error_responses
 from app.db.session import get_session
 from app.modules.packages.repository import PackageRepository
 from app.modules.packages.schemas import PackageOut
@@ -27,7 +27,12 @@ def _meta(request: Request) -> Meta:
     return Meta(request_id=getattr(request.state, "request_id", None))
 
 
-@router.get("")
+@router.get(
+    "",
+    summary="List packages",
+    description="Active training packages in display order, with prices in minor units (AED). "
+    "Cacheable for 5 minutes.",
+)
 async def list_packages(
     request: Request, response: Response, service: Service
 ) -> Envelope[list[PackageOut]]:
@@ -35,7 +40,12 @@ async def list_packages(
     return Envelope(data=await service.list_packages(), meta=_meta(request))
 
 
-@router.get("/{code}")
+@router.get(
+    "/{code}",
+    summary="Get a package",
+    description="One active package by its code, e.g. `gold`.",
+    responses=error_responses(404, 422),
+)
 async def get_package(
     request: Request,
     response: Response,
