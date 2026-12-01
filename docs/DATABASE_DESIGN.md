@@ -1,6 +1,18 @@
 # Database Design
 
-PostgreSQL 16+. Status: **Proposed (Phase 0)**. Implemented through Alembic migrations in Phase 1/2.
+PostgreSQL 17. Status: **Implemented** in migrations `0001_initial_schema` and `0002_seed_roles_and_packages` (`backend/alembic/versions/`). Locally, tables live in the dedicated `lumora` schema inside the existing `Lumora_DB` (ADR-014). In CI they live in `public`.
+
+## Changes from the Phase 0 design
+
+| Change | Reason |
+|---|---|
+| **New `media_assets` table** with an approval workflow (`pending` → `approved`/`rejected`, approver and timestamp) and a DB check that **customer media cannot be approved without a consent reference** | Owner asked for an asset-approval system before launch |
+| `testimonials.before_media_id` / `after_media_id` and `trainers.photo_asset_id` reference `media_assets` (instead of free-text URLs) | Published media must be an approved asset |
+| **`package_features.is_public`**: brochure text is stored verbatim; *Certified Personal Trainer* is `false` until verified (OQ-03) | Do not publish unverified qualification claims (ADR-015) |
+| `bookings.fitness_goal` / `training_location_type` constrained to fixed lists | Data quality for analytics |
+| `leads.country` defaults to `AE` with an ISO-3166 check | |
+| Trigram (`pg_trgm`) name-search index **deferred** | Needs extension privileges; plain indexed search is adequate at launch volume |
+
 
 ## Conventions
 
