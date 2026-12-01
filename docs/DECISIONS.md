@@ -81,3 +81,8 @@ Format: context → decision → consequences. Status: Proposed / Accepted / Sup
 ## ADR-015 — Store brochure claims verbatim; gate unverified ones
 **Status:** Accepted (2026-12-01)
 **Decision:** Package features are seeded exactly as printed. Each has `is_public`. Claims that need verification (currently "Certified Personal Trainer", OQ-03) are seeded `is_public = false`. The public API only returns public features. An admin can publish a claim once it is verified.
+
+## ADR-016 — A web booking doesn't skip the "contacted" step
+**Status:** Accepted (2026-12-01)
+**Context:** API_DESIGN originally said any booking moves a `NEW` lead to `BOOKING_REQUESTED`. A first web booking means nobody at Lumora has spoken to the person yet.
+**Decision:** New leads from the booking form start as `NEW`. A booking from an existing lead moves it to `BOOKING_REQUESTED` only if it is already `CONTACTED` or `INTERESTED`. `NEW` stays `NEW`, and `CONVERTED`/`LOST` are left for staff. Every automatic change is written to `activity_logs`. The booking itself is always `submitted` and is never shown as confirmed until staff confirm it.

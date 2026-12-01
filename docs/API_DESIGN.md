@@ -87,7 +87,7 @@ Request:
 }
 ```
 Response `201`: `{ "data": { "reference": "LUM-7K3Q9P", "status": "submitted" } }`.
-Rate limits: 5/hour per IP, 3/hour per email.
+Rate limits: 5/hour per IP, 3/hour per email (configurable). `200` (instead of `201`) with the original reference for an idempotent replay or an identical submission within 10 minutes. Honeypot or a fill time under 3 s → `400`. **Implemented** (#12).
 
 ### Contact form
 | Method | Path | Access | Purpose |
@@ -160,7 +160,7 @@ NEW → CONTACTED → INTERESTED → BOOKING_REQUESTED → CONVERTED
 LOST → CONTACTED   (re-engagement, admin only)
 ```
 
-A new booking from an existing lead in `NEW`, `CONTACTED` or `INTERESTED` automatically moves it to `BOOKING_REQUESTED` (logged as a system action).
+A new booking from an existing lead in `CONTACTED` or `INTERESTED` automatically moves it to `BOOKING_REQUESTED` (logged as a system action). `NEW` leads stay `NEW` until staff contact them (ADR-016).
 
 ## Permission matrix
 

@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter
 
+from app.modules.bookings.router import router as bookings_router
 from app.modules.health.router import router as health_router
 from app.modules.packages.router import router as packages_router
 
@@ -10,3 +11,4 @@ API_V1_PREFIX = "/api/v1"
 api_router = APIRouter(prefix=API_V1_PREFIX)
 api_router.include_router(health_router)
 api_router.include_router(packages_router)
+api_router.include_router(bookings_router)
