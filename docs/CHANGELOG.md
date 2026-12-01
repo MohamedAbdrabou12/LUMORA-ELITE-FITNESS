@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ## [Unreleased]
 
 ### Added
+- Packages API (#8): `GET /api/v1/packages` and `/packages/{code}` from the seeded catalogue; prices as minor units + formatted AED; only public features (unverified claims hidden); cacheable for 5 minutes.
 - `.editorconfig` and pre-commit hooks (private-key detection, large files, YAML/JSON, Ruff, forbidden files); Dependabot ignores piecemeal React Router major bumps (#2).
 - Database foundation (#5): SQLAlchemy models for 17 tables, migration `0001_initial_schema`, seed migration `0002` (roles + packages verbatim from the brochure, with a DB check that total = sessions × per-session price), media approval workflow, lead lifecycle rules. Tests: migration round-trip + model/migration sync, integrity tests run as the least-privilege role. `setup-local-db.ps1` now inspects, backs up and reuses the existing `Lumora_DB` non-destructively.
 - Phase 1 foundation: FastAPI backend (config, structured logging with redaction, error envelope, request-ID and security-header middleware, async SQLAlchemy session, Alembic async environment, health endpoints) and React Router 7 + Vite + Tailwind frontend (pre-rendered home, typed API client, API status). Tests: pytest, Vitest, Playwright. CI workflows for frontend and backend (with PostgreSQL 17 service and migration round-trip). Dependabot for npm and pip. `scripts/setup-local-db.ps1` for least-privilege local database roles. `docs/DEVELOPMENT_SETUP.md`.
