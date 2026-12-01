@@ -71,3 +71,13 @@ Format: context → decision → consequences. Status: Proposed / Accepted / Sup
 ## ADR-013 — Stacked branches while Phase 0 is in review
 **Status:** Accepted (2026-12-01)
 **Decision:** `feature/project-foundation` branches from `docs/phase-0-discovery`. Its PR targets the Phase 0 branch until Phase 0 merges, then it is retargeted to `main`. Nothing merges without owner approval.
+
+## ADR-014 — Use the existing `Lumora_DB` with a dedicated `lumora` schema
+**Status:** Accepted (2026-12-01)
+**Context:** The owner already has `Lumora_DB` on the local PostgreSQL 17 server (pgAdmin label "Mohamed_PostgreSql 17" → `localhost:5432`, role `mohamed`) and asked that it be reused, not duplicated, and that existing data be preserved.
+**Decision:** `scripts/setup-local-db.ps1` backs up `Lumora_DB` first, then creates schema `lumora` owned by `lumora_owner`, and sets `search_path = lumora, public` for the `lumora_owner` and `lumora_app` roles. All app tables and `alembic_version` live in `lumora`. Anything already in `public` is untouched. A separate `lumora_test` database is used for automated tests.
+**Consequences:** Code stays schema-agnostic (unqualified names resolve via `search_path`). No destructive operations on the owner's database.
+
+## ADR-015 — Store brochure claims verbatim; gate unverified ones
+**Status:** Accepted (2026-12-01)
+**Decision:** Package features are seeded exactly as printed. Each has `is_public`. Claims that need verification (currently "Certified Personal Trainer", OQ-03) are seeded `is_public = false`. The public API only returns public features. An admin can publish a claim once it is verified.
