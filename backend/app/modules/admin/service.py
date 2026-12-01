@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, ConflictError, NotFoundError, ValidationAppError
 from app.db.session import transaction
+from app.modules.admin.export import EXPORT_ROW_LIMIT, current_consents, render_csv
 from app.modules.admin.repository import AdminRepository, StaffScope
 from app.modules.admin.schemas import (
     ActivityView,
@@ -239,3 +240,55 @@ class AdminService:
         return [
             TrainerRef(id=t.id, display_name=t.display_name) for t in await self.repo.trainers()
         ]
+
+    async def export_csv(self, filters: LeadFilters, ip_hash: bytes) -> tuple[bytes, int]:
+        """Admin-only CSV of the filtered leads. Audited without personal data."""
+        if not self.scope.is_admin:
+            raise ForbiddenActionError("Only administrators can export leads.")
+        everything = filters.model_copy(update={"page": 1, "page_size": EXPORT_ROW_LIMIT + 1})
+        rows, total = await self.repo.list_leads(self.scope, everything)
+        if total > EXPORT_ROW_LIMIT:
+            raise ValidationAppError(
+                f"Too many leads to export ({total}). Narrow the filters to "
+                f"{EXPORT_ROW_LIMIT} or fewer."
+            )
+        consents = await current_consents(self.session, [lead.id for lead, *_ in rows])
+
+        def consent(lead_id: uuid.UUID, channel: str) -> str:
+            value = consents.get((lead_id, channel))
+            return "" if value is None else ("yes" if value else "no")
+
+        body = render_csv(
+            (
+                lead.created_at.isoformat(timespec="seconds"),
+                lead.full_name,
+                lead.email,
+                lead.phone_e164,
+                lead.emirate,
+                lead.area,
+                lead.status.value,
+                lead.first_source,
+                (lead.first_utm or {}).get("campaign"),
+                package,
+                count,
+                trainer.display_name if trainer else None,
+                consent(lead.id, "email"),
+                consent(lead.id, "whatsapp"),
+                consent(lead.id, "phone"),
+            )
+            for lead, trainer, count, package in rows
+        )
+        async with transaction(self.session):
+            record(
+                self.session,
+                "lead.exported",
+                "lead",
+                None,
+                actor_user_id=self.actor_id,
+                ip_hash=ip_hash,
+                metadata={
+                    "rows": total,
+                    "filters": filters.model_dump(mode="json", exclude_defaults=True),
+                },
+            )
+        return body, total
