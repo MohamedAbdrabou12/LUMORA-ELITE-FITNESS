@@ -1,0 +1,2 @@
+### Added
+- Passwordless email OTP (#10): enumeration-safe code requests; HMAC-stored, single-use 6-digit codes (10 min TTL, 5 attempts, 60 s cooldown, per-email/IP limits); revocable server-side sessions in HttpOnly/Secure/SameSite=Lax cookies (7 days customers, 12 h staff); double-submit CSRF on authenticated mutations; Origin allow-list check on all API mutations; signup links existing leads; `require_roles` guard.

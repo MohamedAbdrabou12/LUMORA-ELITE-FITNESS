@@ -1,6 +1,7 @@
 """Async engine and per-request session management."""
 
 from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
 from sqlalchemy.ext.asyncio import (
@@ -44,3 +45,19 @@ async def dispose_engine() -> None:
         await get_engine().dispose()
         get_engine.cache_clear()
         get_sessionmaker.cache_clear()
+
+
+@asynccontextmanager
+async def transaction(session: AsyncSession) -> AsyncIterator[None]:
+    """Commit on success, roll back on error, whether or not a transaction already started
+    (e.g. an auth dependency may have run a query on the same request session)."""
+    if not session.in_transaction():
+        async with session.begin():
+            yield
+        return
+    try:
+        yield
+    except BaseException:
+        await session.rollback()
+        raise
+    await session.commit()

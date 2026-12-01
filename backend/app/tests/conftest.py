@@ -21,6 +21,7 @@ def _load_test_urls_from_dotenv() -> None:
 
 _load_test_urls_from_dotenv()
 os.environ["APP_ENV"] = "test"
+os.environ["EMAIL_BACKEND"] = "memory"  # tests read OTP codes from the in-memory outbox
 if test_db := os.environ.get("TEST_DATABASE_URL"):
     os.environ["DATABASE_URL"] = test_db
 else:
@@ -40,7 +41,7 @@ async def make_client(ip: str = "127.0.0.1") -> AsyncIterator[AsyncClient]:
     app = create_app()
     async with app.router.lifespan_context(app):
         transport = ASGITransport(app=app, client=(ip, 50000))
-        async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        async with AsyncClient(transport=transport, base_url="https://test") as ac:
             yield ac
 
 
