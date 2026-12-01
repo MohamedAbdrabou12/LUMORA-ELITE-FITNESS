@@ -240,7 +240,7 @@ MAIN: list[Scene] = [
     (3.0, scene_intro, "LUMORA, Elite Fitness & Lifestyle"),
     (3.0, scene_tagline, "Personal training, at your place."),
     (3.0, scene_pair("t1", "REAL JOURNEYS"), "Real client transformation (photos shared with permission)."),
-    (3.0, scene_pair("t3", "REAL RESULTS"), "Real client transformation (photos shared with permission)."),
+    (3.0, scene_pair("t3", "REAL PEOPLE"), "Real client transformation (photos shared with permission)."),
     (3.0, scene_pair("t4", "REAL CLIENTS"), "Real client transformation (photos shared with permission)."),
     (3.0, scene_pair("t8", "PERSONAL COACHING"), "Real client transformation (photos shared with permission)."),
     (3.0, scene_pair("t2", "CONSISTENT WORK"), "Real client transformation (photos shared with permission)."),
