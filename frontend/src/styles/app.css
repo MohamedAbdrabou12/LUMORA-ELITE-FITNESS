@@ -1,24 +1,110 @@
 @import "tailwindcss";
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource-variable/inter/wght.css";
 
 /*
- * Phase 1: neutral foundation only. Brand colour tokens are defined in Phase 3
- * from the supplied visual reference (see docs/DESIGN_SYSTEM.md once created).
+ * LUMORA design tokens. Source of truth: docs/DESIGN_SYSTEM.md.
+ * Dark values were sampled from the owner's reference images; light values are derived
+ * and contrast-checked (WCAG 2.2 AA). Components use semantic tokens only, never hex.
  */
-:root {
+:root,
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #0b0b0b;
-  --color-fg: #f5f5f4;
+  --lumora-bg: #0d0d0d;
+  --lumora-surface: #121212;
+  --lumora-surface-strong: #262626;
+  --lumora-border: #262626;
+  --lumora-fg: #ffffff;
+  --lumora-fg-muted: #b6b6b6;
+  --lumora-fg-subtle: #919191;
+  --lumora-accent: #cdff00;
+  --lumora-accent-hover: #e9ff32;
+  --lumora-on-accent: #0d0d0d;
+  --lumora-accent-text: #cdff00;
+  --lumora-accent-edge: transparent;
+  --lumora-danger: #ff6b6b;
+  --lumora-success: #cdff00;
+  --lumora-shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-bg: #fafaf9;
-  --color-fg: #1c1917;
+  --lumora-bg: #f7f7f2;
+  --lumora-surface: #ffffff;
+  --lumora-surface-strong: #ebebe4;
+  --lumora-border: #dcdcd3;
+  --lumora-fg: #0d0d0d;
+  --lumora-fg-muted: #45453f;
+  --lumora-fg-subtle: #63635b;
+  --lumora-accent: #cdff00;
+  --lumora-accent-hover: #d8ff3d;
+  --lumora-on-accent: #0d0d0d;
+  --lumora-accent-text: #4d6600;
+  /* Lime on near-white is 1.09:1, so filled controls need a visible edge (WCAG 1.4.11). */
+  --lumora-accent-edge: #4d6600;
+  --lumora-danger: #b42318;
+  --lumora-success: #4d6600;
+  --lumora-shadow-card: 0 1px 2px 0 rgb(13 13 13 / 0.06);
 }
 
-body {
-  background-color: var(--color-bg);
-  color: var(--color-fg);
-  font-family: system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@theme inline {
+  --color-bg: var(--lumora-bg);
+  --color-surface: var(--lumora-surface);
+  --color-surface-strong: var(--lumora-surface-strong);
+  --color-border: var(--lumora-border);
+  --color-fg: var(--lumora-fg);
+  --color-fg-muted: var(--lumora-fg-muted);
+  --color-fg-subtle: var(--lumora-fg-subtle);
+  --color-accent: var(--lumora-accent);
+  --color-accent-hover: var(--lumora-accent-hover);
+  --color-on-accent: var(--lumora-on-accent);
+  --color-accent-text: var(--lumora-accent-text);
+  --color-accent-edge: var(--lumora-accent-edge);
+  --color-danger: var(--lumora-danger);
+  --color-success: var(--lumora-success);
+
+  --font-display: "Anton", "Arial Narrow", "Impact", sans-serif;
+  --font-sans:
+    "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", sans-serif;
+
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--lumora-bg);
+    color: var(--lumora-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--lumora-accent-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--lumora-accent);
+    color: var(--lumora-on-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

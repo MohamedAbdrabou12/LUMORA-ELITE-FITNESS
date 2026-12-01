@@ -86,3 +86,9 @@ Format: context → decision → consequences. Status: Proposed / Accepted / Sup
 **Status:** Accepted (2026-12-01)
 **Context:** API_DESIGN originally said any booking moves a `NEW` lead to `BOOKING_REQUESTED`. A first web booking means nobody at Lumora has spoken to the person yet.
 **Decision:** New leads from the booking form start as `NEW`. A booking from an existing lead moves it to `BOOKING_REQUESTED` only if it is already `CONTACTED` or `INTERESTED`. `NEW` stays `NEW`, and `CONVERTED`/`LOST` are left for staff. Every automatic change is written to `activity_logs`. The booking itself is always `submitted` and is never shown as confirmed until staff confirm it.
+
+## ADR-017 — Visual identity follows the owner's reference (lime), not the brochure (gold)
+**Status:** Accepted (2026-12-02)
+**Context:** The brochure uses black and champagne gold. The owner later supplied two reference designs (near-black with a lime accent) and asked for the same palette as the reference, not a generic black-and-gold look.
+**Decision:** Colours are measured from the reference images (`docs/DESIGN_SYSTEM.md`): `#0D0D0D`/`#121212` surfaces, `#262626` borders, `#CDFF00` accent. Anton + Inter typography, self-hosted. A light theme is derived and contrast-checked. The references' brands, copy, photos and prices are not reused.
+**Consequences:** The brochure stays the source of truth for **package data only**.

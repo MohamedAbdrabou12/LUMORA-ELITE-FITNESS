@@ -1,0 +1,2 @@
+### Added
+- Design system (#16, #17, #18): colour tokens measured from the owner's reference images (dark default + contrast-checked light theme), self-hosted Anton/Inter, no-flash theme persistence, accessible UI primitives (buttons, cards, badges, form fields), responsive header with mobile menu and skip link, footer showing only verified contact details, `/styleguide` (noindex). See `docs/DESIGN_SYSTEM.md` and ADR-017.
