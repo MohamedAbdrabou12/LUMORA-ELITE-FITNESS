@@ -35,4 +35,4 @@ class LeadRepository:
             .order_by(MarketingConsent.channel, MarketingConsent.created_at.desc())
             .ext(distinct_on(MarketingConsent.channel))
         )
-        return dict(rows.tuples())
+        return dict(rows.all())
