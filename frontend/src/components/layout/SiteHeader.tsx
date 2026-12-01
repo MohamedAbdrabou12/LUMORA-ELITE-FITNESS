@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 
 import { Wordmark } from "~/components/brand/Wordmark";
+import { LanguageToggle } from "~/components/theme/LanguageToggle";
 import { ThemeToggle } from "~/components/theme/ThemeToggle";
 import { ButtonLink } from "~/components/ui/Button";
 import { Container } from "~/components/ui/Layout";
 import { cn } from "~/components/ui/cn";
 import { primaryNav } from "~/content/site";
+import { useT } from "~/i18n";
 
 function navClass({ isActive }: { isActive: boolean }) {
   return cn(
@@ -18,6 +20,7 @@ function navClass({ isActive }: { isActive: boolean }) {
 }
 
 export function SiteHeader() {
+  const { t } = useT();
   const location = useLocation();
   // The menu remembers the page it was opened on, so navigating closes it (no effect needed).
   const [openedOn, setOpenedOn] = useState<string | null>(null);
@@ -54,22 +57,25 @@ export function SiteHeader() {
             {primaryNav.map((item) => (
               <li key={item.to}>
                 <NavLink to={item.to} end={item.to === "/"} className={navClass}>
-                  {item.label}
+                  {t.nav[item.key]}
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <span className="hidden sm:contents">
+            <LanguageToggle />
+          </span>
           <ThemeToggle />
           <span className="hidden sm:contents">
             <ButtonLink to="/login" variant="secondary" size="sm">
-              Log in
+              {t.nav.login}
             </ButtonLink>
           </span>
           <ButtonLink to="/booking" size="sm">
-            Book now
+            {t.nav.book}
           </ButtonLink>
           <button
             ref={menuButton}
@@ -110,13 +116,16 @@ export function SiteHeader() {
                       )
                     }
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                   </NavLink>
                 </li>
               ))}
               <li className="mt-2 sm:hidden">
+                <LanguageToggle className="w-full" />
+              </li>
+              <li className="mt-2 sm:hidden">
                 <ButtonLink to="/login" variant="secondary" block>
-                  Log in
+                  {t.nav.login}
                 </ButtonLink>
               </li>
             </ul>
