@@ -46,8 +46,8 @@ OPENAPI_TAGS = [
     {"name": "me", "description": "The signed-in customer's own profile, bookings and consent."},
     {
         "name": "admin",
-        "description": "Staff lead management. Admins see all leads; trainers only their "
-        "assigned leads.",
+        "description": "Staff lead management and dashboard analytics. Admins see all "
+        "leads; trainers only their assigned leads, in lists and aggregates alike.",
     },
 ]
 

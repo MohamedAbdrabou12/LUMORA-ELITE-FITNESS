@@ -180,28 +180,58 @@ async def trainers(request: Request, service: Read) -> Envelope[list[TrainerRef]
     return Envelope(data=await service.trainers(), meta=_meta(request))
 
 
-@router.get("/overview")
+ANALYTICS_SCOPE = (
+    " Optional `created_from` (inclusive) / `created_to` (exclusive) limit the window; naive "
+    "datetimes are read as UTC. Admins see all leads; trainers only their assigned leads."
+)
+
+
+@router.get(
+    "/overview",
+    summary="Get dashboard KPIs",
+    description="Lead counts per status (all six, zero-filled), total leads and booking "
+    "requests, and new leads and bookings in the last 7 and 30 days." + ANALYTICS_SCOPE,
+    responses=error_responses(*STAFF_ERRORS, 422),
+)
 async def overview(
     request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
 ) -> Envelope[Overview]:
     return Envelope(data=await service.overview(filters), meta=_meta(request))
 
 
-@router.get("/analytics/packages")
+@router.get(
+    "/analytics/packages",
+    summary="Get analytics by package",
+    description="Per package code: booking requests and leads converted to that package."
+    + ANALYTICS_SCOPE,
+    responses=error_responses(*STAFF_ERRORS, 422),
+)
 async def package_analytics(
     request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
 ) -> Envelope[list[PackageStats]]:
     return Envelope(data=await service.package_analytics(filters), meta=_meta(request))
 
 
-@router.get("/analytics/sources")
+@router.get(
+    "/analytics/sources",
+    summary="Get analytics by source and campaign",
+    description="Leads and conversions per first-touch source and per UTM campaign "
+    "(`null` when none)." + ANALYTICS_SCOPE,
+    responses=error_responses(*STAFF_ERRORS, 422),
+)
 async def source_analytics(
     request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
 ) -> Envelope[SourceAnalytics]:
     return Envelope(data=await service.source_analytics(filters), meta=_meta(request))
 
 
-@router.get("/analytics/emirates")
+@router.get(
+    "/analytics/emirates",
+    summary="Get analytics by emirate",
+    description="Leads and conversions per emirate, zero-filled, with `unknown` for leads "
+    "without one." + ANALYTICS_SCOPE,
+    responses=error_responses(*STAFF_ERRORS, 422),
+)
 async def emirate_analytics(
     request: Request, service: Read, filters: Annotated[AnalyticsFilters, Query()]
 ) -> Envelope[list[SegmentStats]]:
