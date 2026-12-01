@@ -40,7 +40,8 @@ PostgreSQL accepts connections only from `127.0.0.1` / `::1` (`pg_hba.conf`), so
 cd backend
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements\dev.txt
-.venv\Scripts\alembic upgrade head                 # uses MIGRATIONS_DATABASE_URL
+.venv\Scripts\alembic upgrade head                 # owner role from MIGRATIONS_DATABASE_URL in backend/.env
+.venv\Scripts\python -m app.cli.db_check            # read-only diagnostics; never prints credentials
 .venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
 ```
 

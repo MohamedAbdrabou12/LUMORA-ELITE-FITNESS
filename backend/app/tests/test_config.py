@@ -45,3 +45,9 @@ def test_log_redaction_masks_secrets_and_pii() -> None:
     assert "jane@example.com" not in event["msg"]
     assert "[email]" in event["msg"]
     assert "[phone]" in event["msg"]
+
+
+def test_migrations_url_is_optional_and_secret() -> None:
+    settings = Settings(migrations_database_url=SecretStr("postgresql+asyncpg://o:pw@h/db"))
+    assert settings.migrations_database_url is not None
+    assert "pw" not in repr(settings.migrations_database_url)  # never leaks in logs/reprs

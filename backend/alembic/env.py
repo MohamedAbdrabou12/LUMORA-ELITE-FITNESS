@@ -1,5 +1,6 @@
 """Alembic environment (async). URL resolution order:
-1. `-x db_url=...` on the command line, 2. MIGRATIONS_DATABASE_URL, 3. DATABASE_URL.
+1. `-x db_url=...` on the command line, 2. MIGRATIONS_DATABASE_URL (environment or backend/.env),
+3. DATABASE_URL.
 Migrations should run as the schema-owner role, not the least-privilege app role.
 """
 
@@ -17,11 +18,18 @@ config = context.config
 target_metadata = Base.metadata
 
 
+def _settings_migrations_url() -> str | None:
+    """MIGRATIONS_DATABASE_URL from backend/.env (pydantic-settings), if configured."""
+    url = get_settings().migrations_database_url
+    return url.get_secret_value() if url else None
+
+
 def _database_url() -> str:
     x_args = context.get_x_argument(as_dictionary=True)
     return (
         x_args.get("db_url")
         or os.environ.get("MIGRATIONS_DATABASE_URL")
+        or _settings_migrations_url()
         or get_settings().database_url.get_secret_value()
     )
 
