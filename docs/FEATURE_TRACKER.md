@@ -20,7 +20,7 @@ A feature is ✅ only once it is merged after owner approval, with tests and doc
 | 2 | Email notifications | `feature/email-notifications` | #9 | #70 | ✅ |
 | 2 | Email OTP auth | `feature/email-otp-auth` | #10 | | 🔵 |
 | 2 | RBAC | `feature/rbac` | #11 | | 🔵 (`require_roles` in #10; matrix with admin API) |
-| 2 | Lead capture API | `feature/lead-capture-api` | #12 | #71 | 🟡 |
+| 2 | Lead capture API | `feature/lead-capture-api` | #12 | #71 | ✅ |
 | 2 | Customer API | `feature/customer-api` | #13 | | ⚪ |
 | 2 | Admin leads API | `feature/admin-leads-api` | #14 | | ⚪ |
 | 3 | Design tokens & theming | `feature/design-tokens-theming` | #16 | | ⛔ OQ-31 (reference image) |
