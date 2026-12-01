@@ -1,0 +1,2 @@
+### Added
+- Admin leads API (#14) with role-based access (#11): list/search/filter/paginate, lead detail (bookings, consent history, notes, activity), status changes enforcing the lifecycle (409 on invalid transitions; CONVERTED needs a package, LOST needs a reason), internal notes, trainer assignment and trainer list. Admins see all leads; trainers only assigned leads (scoped in SQL; out-of-scope IDs return 404). All changes audited; note text kept out of the audit log; LIKE wildcards escaped.
