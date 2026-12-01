@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.responses import Envelope, Meta
+from app.core.responses import Envelope, Meta, error_responses
 from app.core.security import keyed_hash
 from app.db.session import get_session
 from app.modules.admin.repository import AdminRepository, StaffScope
@@ -52,6 +52,9 @@ async def staff_service_csrf(
     return await _service(auth, session)
 
 
+# Every admin route needs a session (401) with the admin or trainer role (403).
+STAFF_ERRORS = (401, 403)
+
 Read = Annotated[AdminService, Depends(staff_service)]
 Write = Annotated[AdminService, Depends(staff_service_csrf)]
 
@@ -64,18 +67,35 @@ def _ip(request: Request) -> bytes:
     return keyed_hash(request.client.host if request.client else "unknown", purpose="ip")
 
 
-@router.get("/leads")
+@router.get(
+    "/leads",
+    summary="List leads",
+    description="Search, filter, sort and paginate leads. Admins see every lead; trainers only "
+    "the leads assigned to them.",
+    responses=error_responses(*STAFF_ERRORS, 422),
+)
 async def list_leads(
     request: Request, service: Read, filters: Annotated[LeadFilters, Query()]
 ) -> Envelope[Page[LeadSummary]]:
     return Envelope(data=await service.list_leads(filters), meta=_meta(request))
 
 
-@router.get("/leads/export.csv", response_class=Response)
+# Declared before /leads/{lead_id} so the literal path wins.
+@router.get(
+    "/leads/export.csv",
+    response_class=Response,
+    summary="Export leads as CSV",
+    description="Admin only. CSV (UTF-8 with BOM) of the leads matching the list filters, "
+    "capped at 5,000 rows, with spreadsheet formula injection neutralised. Every export is "
+    "recorded in the activity log with its filters and row count.",
+    responses={
+        200: {"content": {"text/csv": {}}, "description": "The CSV file as an attachment."},
+        **error_responses(*STAFF_ERRORS, 422),
+    },
+)
 async def export_leads(
     request: Request, service: Read, filters: Annotated[LeadFilters, Query()]
 ) -> Response:
-    """Declared before /leads/{lead_id} so the literal path wins."""
     body, rows = await service.export_csv(filters, _ip(request))
     stamp = datetime.now(UTC).strftime("%Y%m%d-%H%M")
     return Response(
@@ -89,12 +109,25 @@ async def export_leads(
     )
 
 
-@router.get("/leads/{lead_id}")
+@router.get(
+    "/leads/{lead_id}",
+    summary="Get lead detail",
+    description="Lead with its bookings, consent history, internal notes, activity and the "
+    "status transitions the caller may apply. Leads outside a trainer's scope return 404.",
+    responses=error_responses(*STAFF_ERRORS, 404, 422),
+)
 async def lead_detail(request: Request, service: Read, lead_id: uuid.UUID) -> Envelope[LeadDetail]:
     return Envelope(data=await service.detail(lead_id), meta=_meta(request))
 
 
-@router.patch("/leads/{lead_id}")
+@router.patch(
+    "/leads/{lead_id}",
+    summary="Change lead status",
+    description="Apply a lifecycle transition (see docs/API_DESIGN.md). `LOST` needs a "
+    "`lost_reason`; `CONVERTED` needs the purchased `converted_package`. Disallowed "
+    "transitions return 409. Requires the `X-CSRF-Token` header. Audited.",
+    responses=error_responses(*STAFF_ERRORS, 404, 409, 422),
+)
 async def update_status(
     request: Request, service: Write, lead_id: uuid.UUID, payload: LeadStatusUpdate
 ) -> Envelope[LeadDetail]:
@@ -103,14 +136,27 @@ async def update_status(
     )
 
 
-@router.patch("/leads/{lead_id}/assignment")
+@router.patch(
+    "/leads/{lead_id}/assignment",
+    summary="Assign a trainer",
+    description="Admin only. Assign the lead to a trainer, or unassign it with `null`. "
+    "Requires the `X-CSRF-Token` header. Audited.",
+    responses=error_responses(*STAFF_ERRORS, 404, 422),
+)
 async def assign(
     request: Request, service: Write, lead_id: uuid.UUID, payload: AssignmentUpdate
 ) -> Envelope[LeadDetail]:
     return Envelope(data=await service.assign(lead_id, payload, _ip(request)), meta=_meta(request))
 
 
-@router.post("/leads/{lead_id}/notes", status_code=201)
+@router.post(
+    "/leads/{lead_id}/notes",
+    status_code=201,
+    summary="Add an internal note",
+    description="Staff-only note on the lead, never shown to customers. The note text is not "
+    "copied into the activity log. Requires the `X-CSRF-Token` header.",
+    responses=error_responses(*STAFF_ERRORS, 404, 422),
+)
 async def add_note(
     request: Request, service: Write, lead_id: uuid.UUID, payload: NoteCreate
 ) -> Envelope[NoteView]:
@@ -119,6 +165,11 @@ async def add_note(
     )
 
 
-@router.get("/trainers")
+@router.get(
+    "/trainers",
+    summary="List trainers",
+    description="Admin only. Trainers available for lead assignment.",
+    responses=error_responses(*STAFF_ERRORS),
+)
 async def trainers(request: Request, service: Read) -> Envelope[list[TrainerRef]]:
     return Envelope(data=await service.trainers(), meta=_meta(request))

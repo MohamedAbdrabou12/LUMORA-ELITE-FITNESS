@@ -13,11 +13,30 @@ class Strict(BaseModel):
 
 
 class OtpRequest(Strict):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"email": "sara@example.com", "purpose": "login"}]}
+    )
+
     email: EmailStr = Field(max_length=254)
     purpose: Purpose = "login"
 
 
 class OtpVerify(Strict):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {"email": "sara@example.com", "code": "123456", "purpose": "login"},
+                {
+                    "email": "sara@example.com",
+                    "code": "123456",
+                    "purpose": "signup",
+                    "full_name": "Sara Example",
+                    "phone": "+971 50 000 0000",
+                },
+            ]
+        }
+    )
+
     email: EmailStr = Field(max_length=254)
     code: str = Field(pattern=r"^\d{6}$")
     purpose: Purpose = "login"
