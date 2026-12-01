@@ -1,0 +1,2 @@
+### Added
+- Approved client transformation media: reproducible pipeline (`scripts/media/process_transformations.py` + crop manifest), identical natural treatment per pair, third-party overlays and unverified numeric claims cropped out, one third-party advert excluded and one image held back. Web variants (AVIF/WebP/JPEG) in `frontend/public/media/transformations/` and social/ad exports in `media/exports/`. **Both are git-ignored and blocked by the forbidden-files check** (ADR-002); production serves them from private storage/CDN. Record in `docs/MEDIA_INVENTORY.md`.

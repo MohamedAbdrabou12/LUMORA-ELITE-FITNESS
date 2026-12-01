@@ -14,6 +14,8 @@ patterns=(
   '\.(zip|rar|7z|tar|tar\.gz|dump|backup|sqlite3?|db)$'
   '^reference/(?!README\.md$)'
   '^assets/(private|originals|customers)/'
+  '^frontend/public/media/transformations/'   # client photos: private storage only (ADR-002)
+  '^media/exports/'
   '(^|/)credentials[^/]*\.json$'
   '(^|/)service-account[^/]*\.json$'
 )
