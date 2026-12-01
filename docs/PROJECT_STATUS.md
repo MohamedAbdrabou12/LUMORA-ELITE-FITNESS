@@ -6,12 +6,12 @@ _Last updated: 2026-12-01 (verified against GitHub and CI, not from memory)_
 |---|---|
 | 0 — Repository & discovery | ✅ Merged (#49) |
 | 1 — Foundation | ✅ Merged (#51, #60, #66). Docker Compose deferred (ADR-012) |
-| 2 — Core backend | 🔵 In progress: packages (#68) ✅, email (#70) ✅, lead capture (#71) 🟡, OTP auth (#10) 🔵 |
+| 2 — Core backend | 🔵 In progress: packages (#68) ✅, email (#70) ✅, lead capture (#71) ✅, OTP auth (#10) and customer API (#13) in review |
 | 3 — Design system | ⛔ Blocked on the visual reference image (OQ-31) |
 | 4–9 | ⚪ Not started |
 
 ## Verified working
-- **API (`/api/v1`)**: health (live/ready), packages (brochure-seeded, unverified claims hidden), transactional email (console/SMTP/memory).
+- **API (`/api/v1`)**: health (live/ready), packages (brochure-seeded, unverified claims hidden), transactional email (console/SMTP/memory), **booking requests** (validation, dedup, consent ledger, rate limits, audit).
 - **Database**: 17 tables, migrations `0001`/`0002`, brochure prices protected by a DB check, consent-gated media/testimonials, least-privilege runtime role. CI runs the migration round-trip, a model↔migration drift check, and integrity tests against PostgreSQL 17.
 - **CI on `main`**: repository hygiene (gitleaks, forbidden files), backend (Ruff, mypy strict, pytest with PostgreSQL, pip-audit), frontend (format, ESLint, tsc, Vitest, build, Playwright on 3 viewports, npm audit).
 - **Repository**: `main` protected (PR + required checks + linear history), Dependabot alerts/updates, secret scanning and push protection.
@@ -34,5 +34,5 @@ Closed without merging, with reasons on each PR: #56 (React Router 8 node packag
 | 2026-12-01 | GitHub authenticated as MohamedAbdrabou12; repo `LUMORA-ELITE-FITNESS` connected; protections enabled; 47 backlog issues created. |
 | 2026-12-01 | Owner merged #49/#51. 10 Dependabot PRs merged after full CI; 4 closed as incompatible. |
 | 2026-12-01 | #60 hooks/EditorConfig, #66 database, #68 packages API, #70 email merged (all CI green). Issues #2–#5, #7–#9 closed with evidence. |
-| 2026-12-01 | Lead capture #71: CI caught a SQLAlchemy 2.1 deprecation and a test-order dependency; both fixed. |
+| 2026-12-01 | Lead capture #71 merged after CI caught two SQLAlchemy 2.1 deprecations and a test-order dependency (all fixed). Issue #12 closed. |
 | 2026-12-01 | Process: changelog moved to per-PR fragments (`docs/changes/`) to end recurring CHANGELOG conflicts. |
