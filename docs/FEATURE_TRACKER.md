@@ -18,11 +18,13 @@ A feature is ✅ only once it is merged after owner approval, with tests and doc
 | 1 | CI pipelines (frontend, backend + Postgres) | `feature/project-foundation` | #7 | #51 | ✅ |
 | 2 | Packages API | `feature/packages-api` | #8 | #68 | ✅ |
 | 2 | Email notifications | `feature/email-notifications` | #9 | #70 | ✅ |
-| 2 | Email OTP auth | `feature/email-otp-auth` | #10 | | 🔵 |
-| 2 | RBAC | `feature/rbac` | #11 | | 🔵 (`require_roles` in #10; matrix with admin API) |
+| 2 | Email OTP auth | `feature/email-otp-auth` | #10 | #74 | ✅ |
+| 2 | RBAC (permission matrix) | `feature/admin-leads-api` | #11 | #76 | ✅ |
 | 2 | Lead capture API | `feature/lead-capture-api` | #12 | #71 | ✅ |
-| 2 | Customer API | `feature/customer-api` | #13 | | ⚪ |
-| 2 | Admin leads API | `feature/admin-leads-api` | #14 | | ⚪ |
+| 2 | Customer API | `feature/customer-api` | #13 | #75 | ✅ |
+| 2 | Admin leads API | `feature/admin-leads-api` | #14 | #76 | ✅ |
+| 2 | Booking receipt email | `feature/booking-received-email` | #77 | #78 | ✅ |
+| 4 | Frontend API layer (typed clients, CSRF, booking validation, attribution) | `feature/frontend-api-layer` | #79 | #80 | ✅ |
 | 3 | Design tokens & theming | `feature/design-tokens-theming` | #16 | | ⛔ OQ-31 (reference image) |
 | 3 | UI primitives | `feature/ui-primitives` | | | ⚪ |
 | 3 | Navigation & footer | `feature/navigation-footer` | | | ⚪ |
@@ -42,7 +44,7 @@ A feature is ✅ only once it is merged after owner approval, with tests and doc
 | 6 | Admin shell | `feature/admin-shell` | | | ⚪ |
 | 6 | Overview & analytics | `feature/admin-overview-analytics` | | | ⚪ |
 | 6 | Lead management | `feature/admin-lead-management` | | | ⚪ |
-| 6 | CSV export | `feature/admin-csv-export` | | | ⚪ |
+| 6 | CSV export | `feature/admin-csv-export` | #35 | #81 (backend) | 🔵 UI pending |
 | 6 | Users & trainers | `feature/admin-users-trainers` | | | ⚪ |
 | 6 | Testimonials admin | `feature/admin-testimonials` | | | ⚪ |
 | 7 | Chat knowledge base | `feature/chat-knowledge-base` | | | ⚪ |
