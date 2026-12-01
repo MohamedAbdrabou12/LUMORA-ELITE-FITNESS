@@ -72,6 +72,12 @@ try {
     if ($super -ne "t" -and $createRole -ne "t") { throw "'$AdminUser' needs SUPERUSER or CREATEROLE. Re-run with -AdminUser postgres." }
     $exists = Invoke-Sql "postgres" "SELECT 1 FROM pg_database WHERE datname = '$Database';"
     if ($exists -ne "1") { throw "Database '$Database' does not exist. Nothing was changed." }
+    # Creating the app schema needs CREATE on the database (e.g. Lumora_DB is owned by 'postgres').
+    $canCreate = Invoke-Sql "postgres" "SELECT has_database_privilege(current_user, '$Database', 'CREATE');"
+    if ($canCreate -ne "t") {
+        $owner = Invoke-Sql "postgres" "SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname = '$Database';"
+        throw "'$AdminUser' cannot create schemas in '$Database' (owner: $owner). Nothing was changed. Re-run with -AdminUser $owner."
+    }
 
     # ---- 2. Inspection report --------------------------------------------------------
     Write-Host "[2/7] Writing inspection report..."
