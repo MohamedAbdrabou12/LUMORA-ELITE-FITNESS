@@ -42,6 +42,10 @@ OPENAPI_TAGS = [
         "description": "Public booking requests (lead capture). A request is not a confirmed "
         "booking until staff contact the client.",
     },
+    {
+        "name": "contact",
+        "description": "Public contact form. Messages are stored for staff and linked to the lead.",
+    },
     {"name": "auth", "description": "Email one-time-code sign-in, current session, sign-out."},
     {"name": "me", "description": "The signed-in customer's own profile, bookings and consent."},
     {

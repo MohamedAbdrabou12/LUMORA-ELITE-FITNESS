@@ -21,8 +21,8 @@ _Verified 2026-12-02 by direct queries. No credentials are recorded here._
 
 `search_path` for both: `lumora, public`. `lumora_app` has `statement_timeout = 15s`. A test (`test_app_role_cannot_change_schema`) proves the runtime role cannot CREATE or DROP tables.
 
-## Schema (`lumora`), revision `0002_seed_roles_and_packages`
-**17 application tables** + `alembic_version`: users, roles, user_roles, user_sessions, otp_codes, packages, package_features, trainers, leads, bookings, marketing_consents, admin_notes, media_assets, testimonials, chat_conversations, chat_messages, activity_logs.
+## Schema (`lumora`), revision `0003_contact_messages`
+**18 application tables** + `alembic_version`: users, roles, user_roles, user_sessions, otp_codes, packages, package_features, trainers, leads, bookings, marketing_consents, admin_notes, media_assets, testimonials, chat_conversations, chat_messages, activity_logs, contact_messages.
 
 | Object | Count |
 |---|---|
@@ -52,7 +52,8 @@ Restrict rules protect business data: a package referenced by a booking cannot b
 | Revision | Content | Lumora_DB | lumora_test |
 |---|---|---|---|
 | `0001_initial_schema` | All tables, constraints, indexes, enum | ✅ applied | ✅ (re-applied by every test run) |
-| `0002_seed_roles_and_packages` | 3 roles, 3 packages, 31 features (verbatim brochure) | ✅ applied (**head**) | ✅ |
+| `0002_seed_roles_and_packages` | 3 roles, 3 packages, 31 features (verbatim brochure) | ✅ applied | ✅ |
+| `0003_contact_messages` | New `contact_messages` table (FK → leads, cascade), 3 indexes, 2 checks. Additive only | ✅ applied 2026-12-02 (**head**) | ✅ |
 
 Applied to `Lumora_DB` on 2026-12-02 as `lumora_owner`, after an offline SQL preview showing **0 DROP/TRUNCATE/DELETE** statements. `scripts/start-local.ps1` runs `alembic upgrade head` (no-op when current).
 
@@ -76,6 +77,6 @@ Package data (read as `lumora_app`): Silver 12/60/AED 2,028/169 · Gold 24/120/3
 ## Outstanding database tasks
 - Package/feature **admin management** API (prices editable through admin with audit). Task `BE-06`.
 - Media assets/testimonials **management** API. Task `BE-07`.
-- Contact form endpoint (`POST /contact`). Task `BE-05`.
+- Admin view of contact messages (mark handled). Task `BE-10`.
 - Retention jobs (purge OTP codes > 24 h, expired sessions > 30 d). Task `BE-09`.
 - Production: managed PostgreSQL, automated backups, restore test (Phase 9).

@@ -1,6 +1,7 @@
 import { ButtonAnchor, ButtonLink } from "~/components/ui/Button";
 import { Card, DisplayHeading, Eyebrow, Lead, Section } from "~/components/ui/Layout";
 import { site, whatsappLink } from "~/content/site";
+import { ContactForm } from "~/features/contact/ContactForm";
 import { useT } from "~/i18n";
 import { en } from "~/i18n/en";
 
@@ -51,6 +52,15 @@ export default function Contact() {
           </Card>
         </div>
         {/* Email and social links appear automatically once verified in content/site.ts (OQ-22). */}
+      </Section>
+      <Section className="pt-0">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h2 className="font-display text-4xl uppercase">{c.formTitle}</h2>
+            <p className="mt-4 text-fg-muted">{c.formBody}</p>
+          </div>
+          <ContactForm />
+        </div>
       </Section>
     </>
   );

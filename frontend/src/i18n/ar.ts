@@ -145,6 +145,17 @@ export const ar: Dictionary = {
     phoneTitle: "الهاتف",
     bookingTitle: "طلب حجز",
     bookingBody: "تفضّل النموذج؟ أرسل طلبًا وسنتواصل معك.",
+    formTitle: "أرسل لنا رسالة",
+    formBody: "لديك سؤال؟ اترك بياناتك وسيتواصل معك أحد أعضاء فريقنا.",
+    message: "رسالتك",
+    messageHint: "يرجى عدم تضمين أي تفاصيل طبية.",
+    send: "إرسال الرسالة",
+    sending: "جارٍ الإرسال…",
+    successTitle: "تم استلام رسالتك",
+    successBody: "شكرًا لك. سيتواصل معك أحد أعضاء فريقنا.",
+    another: "إرسال رسالة أخرى",
+    errorRateLimited:
+      "لقد أرسلت عدة رسائل مؤخرًا. سيتواصل معك فريقنا. يمكنك أيضًا مراسلتنا على واتساب.",
   },
   transformations: {
     eyebrow: "عملاء حقيقيون",

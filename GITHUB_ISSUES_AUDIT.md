@@ -1,6 +1,6 @@
 # GitHub Issues Audit
 
-_Verified against GitHub on 2026-12-02: 49 issues total (#2–#48 backlog + #77, #79). **22 closed, 27 open**. **0 open PRs**. 36 PRs merged, 4 closed unmerged (incompatible dependency bumps, with reasons on each PR)._
+_Verified against GitHub on 2026-12-02: 49 issues total (#2–#48 backlog + #77, #79). **24 closed, 25 open** (updated after #91 and the contact-form PR). 37 PRs merged, 4 closed unmerged (incompatible dependency bumps, with reasons on each PR)._
 
 ## Closed (fix merged and verified)
 | Issue | Title | PR | Evidence |
@@ -14,6 +14,8 @@ _Verified against GitHub on 2026-12-02: 49 issues total (#2–#48 backlog + #77,
 | #9 | Email notifications | #70 | SMTP/console/memory tests |
 | #10 | Email OTP auth | #74 | lockout, expiry, CSRF, enumeration tests |
 | #11 | RBAC | #76 | permission matrix tests |
+| #24 | Booking flow | #91 | 4 e2e specs × 3 viewports, schema unit tests |
+| #27 | Contact page + form | (contact-form PR) | `POST /contact`, 12 backend tests, 3 e2e specs × 3 viewports. Email/social links appear once OQ-22 is answered |
 | #12 | Lead capture API (`POST /bookings`) | #71 | dedup, consent, rate-limit tests. *Note:* `POST /contact` from its title is tracked in #27 |
 | #13 | Customer API | #75 | cross-user isolation test |
 | #14 | Admin leads API | #76 | trainer-scope 404 tests |
@@ -29,8 +31,6 @@ _Verified against GitHub on 2026-12-02: 49 issues total (#2–#48 backlog + #77,
 ## Open (27): status and next action
 | Issue | Title | Category | Status | Next action / blocker |
 |---|---|---|---|---|
-| #24 | Booking flow | frontend | 🔵 in progress | Tests + PR (`feature/booking-flow`, task FE-01) |
-| #27 | Contact page | frontend/backend | 🔵 page done | `POST /contact` + form (BE-05) |
 | #28 | SEO foundation | frontend | ⚪ | sitemap/robots/OG/JSON-LD (FE-11) |
 | #29 | Legal pages | frontend | ⛔ partial | Can build structure; final text needs owner/legal (OQ-19/24) |
 | #30 | Login OTP UI | frontend | ⚪ | FE-02 |

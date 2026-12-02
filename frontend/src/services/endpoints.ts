@@ -72,6 +72,15 @@ export const bookingsApi = {
     ).data,
 };
 
+export interface ContactReceived {
+  received: boolean;
+  message: string;
+}
+
+export const contactApi = {
+  send: async (payload: unknown) => (await postJson<ContactReceived>("/contact", payload)).data,
+};
+
 export const authApi = {
   requestCode: async (email: string, purpose: OtpPurpose) =>
     (await postJson<{ message: string }>("/auth/otp/request", { email, purpose })).data,
