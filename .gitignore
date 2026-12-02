@@ -125,3 +125,7 @@ media/exports/
 # development; deployed to private object storage/CDN (docs/MEDIA_INVENTORY.md).
 frontend/public/media/transformations/
 frontend/public/media/video/
+
+# Local run state (scripts/start-local.ps1) and agent worktrees
+.run/
+.claude/worktrees/

@@ -5,7 +5,7 @@
 
 This is the source code and documentation for the Lumora platform. It covers marketing, customer acquisition, booking requests and lead management for a mobile personal-training business: training at home, in residential gyms and at outdoor locations.
 
-> **Status:** Phase 1 (foundation) in progress.
+> **Status:** backend core and public pages done; booking, customer and admin UIs in progress. See [PROJECT_MASTER.md](PROJECT_MASTER.md).
 > See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) and
 > [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md).
 
@@ -47,16 +47,22 @@ This is the source code and documentation for the Lumora platform. It covers mar
 
 ## Getting started
 
-See [docs/DEVELOPMENT_SETUP.md](docs/DEVELOPMENT_SETUP.md) for the full guide. In short:
-
 ```powershell
-pwsh -File scripts/setup-local-db.ps1                 # one time: local PostgreSQL roles + backend/.env
-cd backend; py -3.12 -m venv .venv; .venv\Scripts\python -m pip install -r requirements\dev.txt
-.venv\Scripts\python -m uvicorn app.main:app --reload # http://localhost:8000/api/v1/docs
-cd ..\frontend; npx npm@11 ci; npm run dev             # http://localhost:5173
+pwsh -File scripts\start-local.ps1      # then open http://localhost:5173
+pwsh -File scripts\stop-local.ps1
 ```
+Full guide: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md). Never commit `.env` files.
 
-Never commit `.env` files.
+## Project management (start here)
+
+| File | Purpose |
+|---|---|
+| [PROJECT_MASTER.md](PROJECT_MASTER.md) | Single source of truth: business, design, architecture, requirements and status |
+| [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) | Phases, priorities, acceptance criteria |
+| [TASKS.md](TASKS.md) | Actionable checklist with evidence |
+| [DATABASE_STATUS.md](DATABASE_STATUS.md) | Verified database state |
+| [GITHUB_ISSUES_AUDIT.md](GITHUB_ISSUES_AUDIT.md) | Every issue, its PR and evidence |
+| [MEDIA_ASSETS_CATALOG.md](MEDIA_ASSETS_CATALOG.md) | All media: originals, processed, generated |
 
 ## Documentation
 
