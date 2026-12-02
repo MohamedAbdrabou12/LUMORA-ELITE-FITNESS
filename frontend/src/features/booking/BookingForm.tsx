@@ -355,9 +355,9 @@ export function BookingForm() {
           <span />
         )}
         {step < 2 ? (
-          <Button onClick={goNext}>{b.next}</Button>
+          <Button key="next" type="button" onClick={goNext}>{b.next}</Button>
         ) : (
-          <Button type="submit" loading={formState.isSubmitting}>
+          <Button key="submit" type="submit" loading={formState.isSubmitting}>
             {formState.isSubmitting ? b.sending : b.submit}
           </Button>
         )}

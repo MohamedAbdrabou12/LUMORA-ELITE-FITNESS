@@ -70,6 +70,8 @@ export const bookingSchema = z
   .refine((v) => v.country !== "AE" || v.emirate !== undefined, {
     path: ["emirate"],
     message: "Select your emirate.",
+    // Report alongside other field errors instead of only after they're fixed.
+    when: () => true,
   });
 
 export type BookingForm = z.input<typeof bookingSchema>;

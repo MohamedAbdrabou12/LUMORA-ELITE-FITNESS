@@ -20,6 +20,13 @@ describe("bookingSchema", () => {
     expect(result.website).toBe("");
   });
 
+  it("reports a missing emirate together with other field errors", () => {
+    const result = bookingSchema.safeParse({ full_name: "", email: "x", phone: "1" });
+    const fields = result.error?.issues.map((i) => i.path[0]);
+    expect(fields).toContain("emirate");
+    expect(fields).toContain("full_name");
+  });
+
   it("accepts international numbers and no emirate outside the UAE", () => {
     const result = bookingSchema.safeParse({
       ...valid,
