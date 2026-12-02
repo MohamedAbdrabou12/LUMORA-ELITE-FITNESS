@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     booking_limit_per_email_hour: int = 3
     booking_min_fill_seconds: int = 3
     booking_duplicate_window_minutes: int = 10
+    contact_limit_per_ip_hour: int = 5
+    contact_limit_per_email_hour: int = 3
     # Bump whenever the consent wording on the booking form changes.
     consent_text_version: str = "2026-12-v1"
 

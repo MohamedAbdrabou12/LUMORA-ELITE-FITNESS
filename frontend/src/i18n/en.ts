@@ -166,6 +166,17 @@ export const en = {
     phoneTitle: "Phone",
     bookingTitle: "Booking request",
     bookingBody: "Prefer a form? Send a request and we'll contact you.",
+    formTitle: "Send us a message",
+    formBody: "Have a question? Leave your details and a member of our team will get back to you.",
+    message: "Your message",
+    messageHint: "Please don't include medical details.",
+    send: "Send message",
+    sending: "Sending…",
+    successTitle: "Message received",
+    successBody: "Thank you. A member of our team will get back to you.",
+    another: "Send another message",
+    errorRateLimited:
+      "You've sent several messages recently. Our team will be in touch. You can also message us on WhatsApp.",
   },
   transformations: {
     eyebrow: "Real clients",
