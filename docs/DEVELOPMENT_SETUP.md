@@ -1,5 +1,7 @@
 # Local Development Setup
 
+> **Superseded by [`LOCAL_DEVELOPMENT.md`](../LOCAL_DEVELOPMENT.md)** (quick start: `pwsh -File scripts\start-local.ps1`). Kept for history.
+
 ## Prerequisites
 
 | Tool | Version | Notes |
