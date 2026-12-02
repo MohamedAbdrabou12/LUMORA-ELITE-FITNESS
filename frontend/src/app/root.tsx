@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Links,
   Meta,
@@ -10,6 +10,7 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
+import { captureAttribution } from "~/features/attribution/attribution";
 import "~/styles/app.css";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -34,6 +35,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  // First-touch marketing attribution (UTM/referrer/landing page), once per session.
+  useEffect(() => {
+    captureAttribution(new URL(window.location.href), document.referrer);
+  }, []);
   const [queryClient] = useState(
     () => new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false } } }),
   );
