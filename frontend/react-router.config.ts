@@ -6,6 +6,6 @@ export default {
   appDirectory: "src/app",
   ssr: false,
   async prerender() {
-    return ["/", "/about", "/programs", "/transformations", "/contact"];
+    return ["/", "/about", "/programs", "/transformations", "/contact", "/booking"];
   },
 } satisfies Config;
